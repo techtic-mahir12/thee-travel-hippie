@@ -34,14 +34,14 @@
       "metric": "Animation smoothness",
       "target": ">= 55 fps, 4x CPU",
       "status": "FAIL",
-      "result": "globe-spin 3 fps, fly-in 2.9 fps, page-turn 50.7 fps (software GL, no phone yet)"
+      "result": "globe-spin 2.2 fps, fly-in 2.1 fps, page-turn 46 fps (software GL, no phone yet)"
     },
     {
       "id": "S4",
       "metric": "Load speed",
       "target": "LCP < 2500 ms; interactive < 4000 ms",
       "status": "PASS",
-      "result": "LCP 1904 ms, TTI 1928 ms (median of 4 pages)"
+      "result": "LCP 2064 ms, TTI 2096 ms (median of 4 pages)"
     },
     {
       "id": "S5",

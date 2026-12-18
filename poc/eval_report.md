@@ -12,19 +12,19 @@ Reproduce: `make seed-check`, `make test`, `make e2e`, `make perf`, then `make e
 | # | Criterion | Target | Measured | Pass/Fail | SEED / REAL |
 |---|-----------|--------|----------|-----------|-------------|
 | S1 | Journey completion | 5 of 5 first-time testers, globe to collected stamp, no help | _not yet run_ | — | REAL (pending) |
-| S1* | Automated journey guard (not a substitute for S1) | passes on all 4 test projects | 16/16 (guest journey, coming-soon city, Back, deep links) | PASS | SEED |
+| S1* | Automated journey guard (not a substitute for S1) | passes on all 4 test projects | 16/16 (guest journey, coming-soon city, Back after in-app navigation, deep links) | PASS | SEED |
 | S2 | Time to first stamp | median under 2 min | _not yet run_ | — | REAL (pending) |
-| S3 | Animation smoothness | ≥ 55 fps on globe spin, fly-in, page-turn at 4x CPU throttle + real mid-range Android | globe spin 3.0, fly-in 2.9, page-turn 50.7 fps (headless, software WebGL); phone not measured | **FAIL** (see analysis) | SEED |
-| S4 | Load speed | LCP < 2.5 s; globe interactive < 4 s on Fast 4G | LCP median 1.9 s (home 1.59, globe 2.12, city 1.97, passport 1.84); time to interactive 1.7–2.1 s. 4 of 8 routes measured, mobile only | PASS (partial coverage) | SEED |
-| S5 | Responsive layout | 8 screens at 375 / 768 / 1440, no overlap or cut-off | Overflow check 30/30 (9 routes + sign-up sheet, 3 widths). Screenshot review at 375 px found overlap: the guide's bubble covers body text on the location screen and part of the **Sign in** button on the guest passport; breadcrumb collapses to "W / B / F / B…"; "Passport" appears twice in the top bar | **FAIL** (overlap at 375 px) | SEED |
+| S3 | Animation smoothness | ≥ 55 fps on globe spin, fly-in, page-turn at 4x CPU throttle + real mid-range Android | globe spin 2.2, fly-in 2.1, page-turn 46.0 fps (headless, software WebGL; run-to-run spread seen: 3.0 / 2.9 / 50.7 on the previous run); phone not measured | **FAIL** (see analysis) | SEED |
+| S4 | Load speed | LCP < 2.5 s; globe interactive < 4 s on Fast 4G | LCP median 2.06 s (home 1.85, globe 2.20, city 2.15, passport 1.98; previous run 1.90 s overall); time to interactive 2.0–2.3 s. 4 of 8 routes measured, mobile only | PASS (partial coverage) | SEED |
+| S5 | Responsive layout | 8 screens at 375 / 768 / 1440, no overlap or cut-off | 30/30: no horizontal overflow AND no guide overlap (the bubble and Mabel must not cover any control or text; checked on 9 routes + sign-up sheet at 3 widths). Earlier screenshot review had found overlap at 375 px (bubble over text and over **Sign in**, unreadable breadcrumb, duplicate Passport button); fixed and re-reviewed on screen | PASS (designer review pending) | SEED |
 | S6 | Data-driven locations | 1 new seed row shows on map and in passport, no code change | pin and passport slot appear after `app.seed --late`, removed after | PASS | SEED |
 | S7 | Passport persists | stamps survive sign-out and sign-in in a second browser | two isolated browser contexts, API + UI | PASS | SEED |
-| S8 | Accessibility basics | Lighthouse a11y ≥ 90; journey by keyboard; reduced motion respected | Lighthouse a11y 100 on all 12 runs (4 routes); keyboard reaches and focuses "Collect stamp" from the welcome screen but the test does not yet press it, complete the sign-up sheet or open the passport; reduced motion checked by browser emulation only | **PARTIAL** (Lighthouse PASS; full keyboard journey and OS reduced-motion run not done) | SEED |
+| S8 | Accessibility basics | Lighthouse a11y ≥ 90; journey by keyboard; reduced motion respected | Lighthouse a11y 100 on all 12 runs (4 routes); keyboard-only journey passes end to end: welcome, globe, city, neighborhood, location, Collect stamp, sign-up sheet (fields by label), stamp, passport, page turn; reduced motion checked by browser emulation only | PASS (manual run with the OS reduced-motion setting still to do) | SEED |
 | S9 | Client brand fit (trust gate) | ≥ 4/5 on "feels like Thee Travel Hippie" and "would show my travelers" | _record at the client demo_ | — | REAL (pending) |
 
-Note: `make eval` prints S5 as PASS because it only reads the automated overflow test; the visual review above overrides
-it. The Playwright run is 50 passed, 0 failed, 22 skipped; the skips are by design (S6, S7 and S8 run on one project
-only, S5 skips the reduced-motion project).
+Note: the Playwright run is 50 passed, 0 failed, 22 skipped; the skips are by design (S6, S7 and the S8 keyboard run on one
+project only, S5 skips the reduced-motion project). One earlier full run showed 6 failures when the test API server was
+terminated by an outside signal mid-run (connection refused); a clean rerun passed 50/50, so those were not app failures.
 
 Supporting checks: seed content 28/28 (counts, `source: placeholder` everywhere, planted cases, spec names, pins inside
 zones, every image present); backend 26 pytest tests; `make lint` and `tsc` clean. Initial JS 143 KB gzipped
@@ -53,20 +53,22 @@ The spec's real test is a mid-range Android phone, which we have not had (see bl
 Risk is real but bounded: textures are drawn at runtime (well under 2 MB), DPR is capped, there are no per-frame React
 renders, and a static globe takes over when WebGL is missing or fails.
 
-**S3 passport page-turn (50.7 fps, target 55): a genuine near miss.** This is a CSS 3D transform, so the software renderer
-is a fairer proxy here. p95 frame 33 ms, worst 100 ms. Likely causes to check on the phone: the paper-grain background
+**S3 passport page-turn (46 fps this run, 50.7 the run before; target 55): a genuine miss.** This is a CSS 3D transform, so the software renderer
+is a fairer proxy here. p95 frame about 33–50 ms, worst 100–133 ms. Likely causes to check on the phone: the paper-grain background
 image and shadows repainting during the turn. Fix candidates: promote the turning page to its own layer, simplify the
 grain during the animation.
 
-**S5 overlap at 375 px: real UX defect, open.** The guide is fixed bottom-left and its bubble (up to 16rem) opens over
-page content for 7 s. On short or content-heavy phone screens it covers text and, on the guest passport, part of the
-Sign in button, which breaks the spec rule "the guide never blocks a button". The overflow test cannot see overlap.
-Proposed fix: on narrow screens open the bubble only when the bottom area is clear (or dock it under the top bar),
-reserve a bottom gutter on every scene, and add a Playwright check that the guide's box does not intersect any
-visible button. Also: breadcrumb shows only the current level on phones; hide the top-bar passport button on /passport.
+**S5 guide overlap at 375 px: found in review, fixed.** The fixed bottom-left guide used to open its bubble over body
+text and over the guest passport's Sign in button, breaking the spec rule "the guide never blocks a button"; the old
+overflow test could not see it. Now the guide measures itself live (`frontend/src/guide/collision.ts`): the bubble opens
+by itself only where it covers no control or text, otherwise Mabel shows an unread dot and opens it on tap; when Mabel
+herself would sit on a control or paragraph she ducks into a slim edge tab. The phone top bar shows only the current
+level and no longer repeats the Passport button on /passport. A new Playwright check, run on every screen at every
+width, fails if the bubble, Mabel or the tab covers any control or text. Remaining UX debt: Mabel hides more often on
+long text pages, which is intended but worth a designer's look.
 
-**S8 keyboard coverage gap.** The keyboard test stops at focusing "Collect stamp". Extend it to press it, complete the
-sign-up sheet by keyboard and open the passport, then do one manual run with the OS reduced-motion setting on.
+**S8 keyboard coverage: closed.** The keyboard test now goes the whole way, including the sign-up sheet and the
+passport page turn. Still to do: one manual run with the OS reduced-motion setting on.
 
 **Issues found and fixed during evaluation (for the record):**
 - Back after an in-app tap left the previous screen on display (route transition wiring). Fixed; regression test added.
@@ -95,7 +97,7 @@ covered 4 of 8 routes (welcome, globe, city, passport); the neighborhood, locati
 
 ## Blockers and next steps
 See `poc/blockers.md`. In order:
-0. **Fix the S5 guide overlap and the S8 keyboard gap** (above) before any client demo; both are ours, not blockers.
+0. **Designer review** of the S5 screenshots and one manual OS reduced-motion run (the automated checks are green).
 1. **Real mid-range Android phone** for S3 (and a laptop trace on real GPU). Then fix the page-turn near miss if it holds.
 2. **5 first-time testers** for S1 and S2 (moderated, timed, outside the team, never shown the build).
 3. **Client demo** using `poc/demo_script.md`; record the two S9 answers by hand.

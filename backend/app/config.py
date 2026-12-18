@@ -1,9 +1,9 @@
 import logging
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +19,20 @@ class Settings(BaseSettings):
     app_name: str = "POC Starter"
     app_env: Literal["local", "staging", "production"] = "local"
     database_url: str = ""
-    cors_origins: list[str] = ["http://localhost:5173"]
+    # In .env: `*`, a comma-separated list, or a JSON list. (NoDecode: we parse it ourselves below.)
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            text = value.strip()
+            if text.startswith("["):
+                import json
+
+                return json.loads(text)
+            return [item.strip() for item in text.split(",") if item.strip()]
+        return value
     anthropic_api_key: str = ""
     llm_model: str = "claude-sonnet-5-5"
     jwt_secret: str = ""
