@@ -58,6 +58,7 @@ def verdict(counts: dict[str, int] | None) -> tuple[str, str]:
 def lighthouse_summary(lhr_dir: Path) -> dict[str, dict[str, float]]:
     """Median LCP (ms), TTI (ms) and accessibility score per URL across runs."""
     by_url: dict[str, list[dict]] = {}
+    # lhci keeps every run as .lighthouseci/lhr-*.json; the filesystem upload writes *.report.json copies.
     for path in sorted(lhr_dir.glob("lhr-*.json")):
         lhr = json.loads(path.read_text())
         by_url.setdefault(lhr["finalUrl"], []).append(lhr)
@@ -82,7 +83,8 @@ def build_rows() -> list[dict]:
     pw = read_json(ART / "playwright.json")
     tags = playwright_by_tag(pw) if pw else {}
     fps = read_json(ART / "fps.json")
-    lh = lighthouse_summary(ART / "lighthouse") if (ART / "lighthouse").exists() else {}
+    lh_dir = ROOT / "eval" / ".lighthouseci"  # all runs (3 per URL); lhci rewrites it on every `make perf`
+    lh = lighthouse_summary(lh_dir) if lh_dir.exists() else {}
     rows: list[dict] = []
 
     def add(sid: str, metric: str, target: str, status: str, result: str) -> None:

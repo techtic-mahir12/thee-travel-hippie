@@ -57,8 +57,12 @@ export function TopBar() {
       <nav aria-label="Breadcrumb" className="mr-auto min-w-0 truncate rounded-pill bg-night/70 px-4 py-2.5 text-sm backdrop-blur">
         <ol className="flex items-center gap-1.5 truncate">
           {crumbs.map((c, i) => (
-            <li key={`${c.label}-${i}`} className="flex min-w-0 items-center gap-1.5">
-              {i > 0 && <span aria-hidden className="opacity-50">/</span>}
+            // Phones show only the current level (Back covers the rest); the full trail from 640px up.
+            <li
+              key={`${c.label}-${i}`}
+              className={`min-w-0 items-center gap-1.5 ${i < crumbs.length - 1 ? "hidden sm:flex" : "flex"}`}
+            >
+              {i > 0 && <span aria-hidden className="hidden opacity-50 sm:inline">/</span>}
               {c.to ? (
                 <Link to={c.to} className="truncate underline-offset-2 hover:underline">
                   {c.label}
@@ -72,6 +76,7 @@ export function TopBar() {
           ))}
         </ol>
       </nav>
+      {pathname !== "/passport" && (
       <Link to="/passport" className={buttonClass("secondary", "md", "shrink-0 !px-4")} aria-label={`Passport, ${count} stamps`}>
         <span aria-hidden>🛂</span>
         <span>Passport</span>
@@ -84,6 +89,7 @@ export function TopBar() {
           {count}
         </motion.span>
       </Link>
+      )}
     </header>
   );
 }

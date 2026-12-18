@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { expectNoHorizontalOverflow, ROUTES } from "./helpers";
+import { expectNoHorizontalOverflow, guideOverlaps, ROUTES } from "./helpers";
 
 /**
  * [S5] Every screen is usable at 375, 768 and 1440 px with no overlap or cut-off.
@@ -14,6 +14,9 @@ for (const route of ROUTES) {
     await page.waitForLoadState("networkidle");
     await expect(page.locator("main, [role=main]").first()).toBeVisible();
     await expectNoHorizontalOverflow(page);
+    // Let the guide speak (its bubble opens shortly after the screen's data arrives), then check overlap.
+    await page.waitForTimeout(1200);
+    expect(await guideOverlaps(page), "the guide must not cover controls or text").toEqual([]);
     await page.screenshot({
       path: `artifacts/screens/${info.project.name}/${route.name}.png`,
       fullPage: false,

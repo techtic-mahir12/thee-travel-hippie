@@ -44,6 +44,8 @@ const scenarios = [
     id: "page-turn",
     label: "Passport page-turn",
     start: "/passport",
+    // The passport needs an account: use the seeded demo user (4 stamps).
+    login: { email: "demo@travel-poc.test", password: "explore-demo-1" },
     ready: (page) => page.getByRole("button", { name: /next page/i }).waitFor({ timeout: 8000 }),
     act: async (page) => {
       for (let i = 0; i < 3; i++) {
@@ -55,6 +57,10 @@ const scenarios = [
 ];
 
 async function measure(page, scenario) {
+  if (scenario.login) {
+    const res = await page.request.post(`${UI}/api/auth/login`, { data: scenario.login });
+    if (!res.ok()) throw new Error(`demo login failed: ${res.status()}`);
+  }
   await page.goto(`${UI}${scenario.start}`);
   await scenario.ready(page);
   await page.waitForTimeout(500);

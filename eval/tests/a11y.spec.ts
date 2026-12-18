@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-import { tabTo } from "./helpers";
+import { tabTo, uniqueEmail } from "./helpers";
 
 /**
  * [S8] The full journey is possible by keyboard, with OS reduced motion on (project "reduced-motion").
  * Lighthouse accessibility (>= 90) is scored separately by `make perf` (eval/lighthouserc.json).
  */
-test("[S8] keyboard only: welcome to location, honoring reduced motion", async ({ page }, info) => {
+test("[S8] keyboard only: the full journey from welcome to a stamp in the passport", async ({ page }, info) => {
   if (info.project.name !== "reduced-motion") test.skip(true, "keyboard run uses the reduced-motion project");
 
   await page.goto("/");
@@ -30,6 +30,30 @@ test("[S8] keyboard only: welcome to location, honoring reduced motion", async (
 
   await tabTo(page, "Collect stamp");
   await expect(page.getByRole("button", { name: "Collect stamp" })).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  // Guest: the sign-up sheet opens with focus inside it; fill it with the keyboard only.
+  const sheet = page.getByRole("dialog", { name: /sign up/i });
+  await expect(sheet).toBeVisible();
+  await tabTo(page, "Name");
+  await page.keyboard.type("Keyboard Traveler");
+  await tabTo(page, "Email");
+  await page.keyboard.type(uniqueEmail());
+  await tabTo(page, "Password");
+  await page.keyboard.type("a-long-test-password");
+  await tabTo(page, "Create account");
+  await page.keyboard.press("Enter");
+  await expect(sheet).toBeHidden();
+  await expect(page.getByText("Stamp collected").first()).toBeVisible();
+
+  // Open the passport from the top bar and turn a page, still keyboard only.
+  await tabTo(page, /^Passport, 1 stamp/);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/passport$/);
+  await expect(page.getByText("Broadway Market").first()).toBeVisible();
+  await tabTo(page, "Next page");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Previous page" })).toBeEnabled();
 });
 
 test("[S8] reduced motion: no long-running transforms on the welcome screen", async ({ page }, info) => {

@@ -30,14 +30,53 @@ export async function expectNoHorizontalOverflow(page: Page): Promise<void> {
   expect(scrollWidth, `page is ${scrollWidth}px wide in a ${innerWidth}px viewport`).toBeLessThanOrEqual(innerWidth);
 }
 
+/**
+ * Spec M7: "the guide never blocks a button". Returns what the guide covers inside <main>:
+ * - the visible speech bubble must not overlap any control or block of text;
+ * - Mabel herself must not overlap any control or text either (she ducks to a slim edge tab instead).
+ * Map artwork inside <svg> is excluded (maps are interactive edge to edge and can be panned).
+ */
+export async function guideOverlaps(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const controls = 'a[href], button, input, select, textarea, [role="button"]';
+    const text = "p, h1, h2, h3, dt, dd, label";
+    const main = document.getElementById("main");
+    if (!main) return [];
+    const onScreen = (r: DOMRect) =>
+      r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+    const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const describe = (el: Element) =>
+      `${el.tagName.toLowerCase()} "${((el as HTMLElement).innerText || el.getAttribute("aria-label") || "").trim().slice(0, 40)}"`;
+    const check = (box: DOMRect, selector: string, who: string) =>
+      [...main.querySelectorAll(selector)]
+        .filter((el) => !el.closest("svg") && getComputedStyle(el).visibility !== "hidden")
+        .filter((el) => onScreen(el.getBoundingClientRect()) && hit(box, el.getBoundingClientRect()))
+        .map((el) => `${who} covers ${describe(el)}`);
+
+    const out: string[] = [];
+    const bubble = document.querySelector("[data-guide-bubble]");
+    if (bubble && getComputedStyle(bubble).visibility !== "hidden") {
+      out.push(...check(bubble.getBoundingClientRect(), `${controls}, ${text}`, "bubble"));
+    }
+    const character = document.querySelector("[data-guide-character]");
+    if (character) out.push(...check(character.getBoundingClientRect(), `${controls}, ${text}`, "Mabel"));
+    const tab = document.querySelector("[data-guide-tab]");
+    if (tab) out.push(...check(tab.getBoundingClientRect(), `${controls}, ${text}`, "guide tab"));
+    return out;
+  });
+}
+
 /** Press Tab until the focused element's accessible name matches (keyboard-only navigation, S8). */
 export async function tabTo(page: Page, name: RegExp | string, maxTabs = 60): Promise<void> {
   for (let i = 0; i < maxTabs; i++) {
     await page.keyboard.press("Tab");
     const label = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
-      if (!el) return "";
-      return el.getAttribute("aria-label") || el.innerText || el.getAttribute("title") || "";
+      // Tabbing past the last control focuses <body>, whose innerText contains the whole page: never a match.
+      if (!el || el === document.body || el === document.documentElement) return "";
+      const field = el as HTMLInputElement;
+      const label = field.labels && field.labels.length > 0 ? field.labels[0].innerText : "";
+      return el.getAttribute("aria-label") || label || el.innerText || el.getAttribute("title") || "";
     });
     const hit = typeof name === "string" ? label.trim() === name : name.test(label);
     if (hit) return;

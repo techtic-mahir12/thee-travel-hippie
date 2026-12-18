@@ -312,6 +312,13 @@ function Pin({
             e.preventDefault();
             onGo();
           }}
+          // SVG <a> does not reliably turn Enter into a click in Chromium: handle the keyboard ourselves (S8).
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onGo();
+            }
+          }}
           onPointerEnter={onActive}
           onFocus={onActive}
           style={{ cursor: "pointer", outline: "none" }}

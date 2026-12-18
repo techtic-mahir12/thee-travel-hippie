@@ -20,9 +20,12 @@ done
 node fps_trace.mjs
 FPS=$?
 
-CHROME_PATH=$(node -e "import('@playwright/test').then(m=>console.log(m.chromium.executablePath()))") \
-  npx lhci autorun --config=lighthouserc.json
-LHCI=$?
+LHCI=0
+if [ "${SKIP_LHCI:-0}" != "1" ]; then  # SKIP_LHCI=1 bash eval/perf.sh re-measures fps only
+  CHROME_PATH=$(node -e "import('@playwright/test').then(m=>console.log(m.chromium.executablePath()))") \
+    npx lhci autorun --config=lighthouserc.json
+  LHCI=$?
+fi
 
 echo "fps exit $FPS, lhci exit $LHCI"
 exit $LHCI
