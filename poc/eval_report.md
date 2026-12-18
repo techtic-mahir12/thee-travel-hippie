@@ -86,6 +86,21 @@ guest (the "waiting" screen), not a filled passport. "Globe interactive < 4 s" i
 with simulated throttling (150 ms RTT, 9 Mbps, 4x CPU), not from the in-app `globe-interactive` mark. Lighthouse
 covered 4 of 8 routes (welcome, globe, city, passport); the neighborhood, location and design-system pages were not run.
 
+## Spec conformance audit (bullet by bullet)
+An independent reviewer checked every bullet of M1 to M8, the 8 screens, the 11 API endpoints, the business rules and the
+honesty rules against the running app: about 70 of about 85 met; the rest were gaps or could not be verified. Fixed after
+the audit: (1) the first stamp now also points to the next spot ("suggest next" rule; it used to stop at the first-stamp
+cheer); (2) the Nearby row now uses the 6 extra spots seeded for it, closest first; (3) the phone top bar shows the full
+trail (World / Baltimore / Fells Point; four levels collapse to "… / Fells Point / Broadway Market"); (4) the three
+adapters named in the spec now exist and are used by the code: `CheckInAdapter` (API + app), `AuthAdapter` (API + app),
+`MapAdapter` (app); (5) `tenant_id` added to `stamps`. Each fix has a test (58 browser tests, 29 API tests pass).
+
+**Still open from the audit:** the guide is a hand-built SVG, not Rive or Lottie (needs the motion designer's file; the
+`GuideArt` adapter is the drop-in point); idle auto-rotate, the dusk-tint peak, press-and-ink and neighborhood pin entrance
+were only seen as code or still frames, not as live motion; the passport cover's traveler name was not seen face-on;
+the real sleepy timer was checked with a faked clock only. Existing databases need the new `stamps.tenant_id` column:
+local SQLite or Postgres via `make db-reset` (local only); the remote database must be recreated by hand.
+
 ## What changes when real data arrives
 - **Client place list and tips** replace the seed JSON; no code change (S6 proves new rows appear). Re-run `make seed-check`
   and `make e2e`; long names and missing photos are already handled (planted cases).

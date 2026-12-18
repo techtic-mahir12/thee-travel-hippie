@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState, type FormEvent } from "react";
 
+import { authAdapter, socialProviders } from "../adapters/auth";
 import * as api from "../api";
 import { useCollectStamp } from "../hooks/useCollectStamp";
 import { keys, useRefreshSession } from "../hooks/data";
@@ -85,8 +86,8 @@ export function AuthSheet() {
     if (!/^\S+@\S+\.\S+$/.test(email.trim()) || (isSignup && (password.length < 8 || !name.trim())) || !password) return;
     setBusy(true);
     try {
-      if (isSignup) await api.signUp({ email: email.trim(), password, display_name: name.trim() });
-      else await api.signIn({ email: email.trim(), password });
+      if (isSignup) await authAdapter.signUp({ email: email.trim(), password, display_name: name.trim() });
+      else await authAdapter.signIn({ email: email.trim(), password });
     } catch (err) {
       const status = err instanceof api.ApiError ? err.status : 0;
       setError({
@@ -203,14 +204,18 @@ export function AuthSheet() {
         <span className="h-px flex-1 bg-ink/20" />
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <Button variant="secondary" disabled aria-label="Google, coming soon" className="flex-col gap-0 py-2 leading-tight">
-          <span>Google</span>
-          <span className="text-sm font-normal text-ink-soft">coming soon</span>
-        </Button>
-        <Button variant="secondary" disabled aria-label="Apple, coming soon" className="flex-col gap-0 py-2 leading-tight">
-          <span>Apple</span>
-          <span className="text-sm font-normal text-ink-soft">coming soon</span>
-        </Button>
+        {socialProviders.map((p) => (
+          <Button
+            key={p.id}
+            variant="secondary"
+            disabled={!p.enabled}
+            aria-label={`${p.label}, coming soon`}
+            className="flex-col gap-0 py-2 leading-tight"
+          >
+            <span>{p.label}</span>
+            <span className="text-sm font-normal text-ink-soft">coming soon</span>
+          </Button>
+        ))}
       </div>
 
       <button

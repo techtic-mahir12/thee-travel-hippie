@@ -35,6 +35,10 @@ test("[S1][Journey] a guest goes from landing to a collected stamp and sees it i
   await signUpFromSheet(page, uniqueEmail());
   await expect(page.getByText("Stamp collected").first()).toBeVisible();
 
+  // Spec rule "suggest next": even after the FIRST stamp the guide points to the nearest uncollected must-see in
+  // this neighborhood (Broadway Square waterfront is the closest to Broadway Market). It follows the first cheer.
+  await expect(page.locator("[data-guide]")).toContainText(/Broadway Square waterfront/, { timeout: 12_000 });
+
   await page.getByRole("link", { name: /Passport/ }).click();
   await expect(page).toHaveURL(/\/passport$/);
   await expect(page.getByText("Broadway Market").first()).toBeVisible();
@@ -47,6 +51,26 @@ test("[S1][Journey] coming-soon city is a friendly state, not a dead end", async
   // Still on the globe and still able to continue to Baltimore.
   await expect(page).toHaveURL(/\/globe$/);
   await expect(page.getByRole("button", { name: "Baltimore" })).toBeVisible();
+});
+
+test("[S1][Journey] top bar shows the full trail World / Baltimore / Fells Point on every screen size", async ({ page }) => {
+  await page.goto("/n/fells-point");
+  const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
+  await expect(crumbs).toContainText("World");
+  await expect(crumbs).toContainText("Baltimore");
+  await expect(crumbs).toContainText("Fells Point");
+  // All three are really on screen, none squeezed to nothing.
+  for (const name of ["World", "Baltimore", "Fells Point"]) {
+    const box = await crumbs.getByText(name, { exact: true }).boundingBox();
+    expect(box && box.width, `${name} is squeezed out of the breadcrumb`).toBeGreaterThan(20);
+  }
+});
+
+test("[S1][Journey] the Nearby row uses the extra spots seeded for it, closest first", async ({ page }) => {
+  await page.goto("/l/broadway-market");
+  const nearby = page.getByRole("heading", { name: "Nearby" }).locator("xpath=following-sibling::ul[1]//a");
+  await expect(nearby).toHaveCount(2);
+  await expect(nearby.first()).toContainText("Pier Six Pavilion");
 });
 
 test("[S1][Journey] Back after in-app navigation shows the previous screen again", async ({ page }) => {

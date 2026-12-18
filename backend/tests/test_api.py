@@ -71,6 +71,38 @@ def test_location_detail_and_nearby(client):
     assert client.get("/api/locations/nope").status_code == 404
 
 
+def test_nearby_prefers_the_extra_spots_seeded_for_it(client):
+    """Spec M5: the 6 extra non-must-see spots feed the Nearby row; must-see spots only fill gaps."""
+    loc = client.get("/api/locations/broadway-market").json()
+    extras = [n for n in loc["nearby"] if not n["is_must_see"]]
+    assert len(extras) == 2, loc["nearby"]
+    # The closest extra comes first (Pier Six Pavilion is the nearest non-must-see to Broadway Market).
+    assert loc["nearby"][0]["slug"] == "pier-six-pavilion"
+
+
+def test_adapters_are_the_swap_points():
+    from app.adapters.auth import SOCIAL_PROVIDERS, get_auth_adapter
+    from app.adapters.checkin import get_checkin_adapter
+
+    assert get_checkin_adapter("button").method == "button"
+    assert get_checkin_adapter("gps").method == "gps"
+    assert get_auth_adapter().provider == "email"
+    assert [p["id"] for p in SOCIAL_PROVIDERS] == ["google", "apple"]
+    assert not any(p["enabled"] for p in SOCIAL_PROVIDERS)
+
+
+def test_stamps_carry_the_tenant(client):
+    from app import models
+    from app.db import SessionLocal
+
+    who = {"email": "t@example.com", "password": "longenough1", "display_name": "T"}
+    client.post("/api/auth/signup", json=who)
+    loc = client.get("/api/locations/broadway-market").json()
+    assert client.post("/api/stamps", json={"location_id": loc["id"], "method": "button"}).status_code == 201
+    with SessionLocal() as db:
+        assert db.query(models.Stamp).first().tenant_id == models.DEFAULT_TENANT
+
+
 def test_guide_lines(client):
     allv = client.get("/api/guide-lines").json()
     welcome = client.get("/api/guide-lines", params={"context": "welcome"}).json()

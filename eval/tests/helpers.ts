@@ -1,6 +1,6 @@
 import { expect, Page } from "@playwright/test";
 
-export const API = "http://localhost:8000";
+export const API = `http://localhost:${process.env.E2E_API_PORT ?? "8000"}`;
 
 /** Routes the app must serve (spec: every level is a route). */
 export const ROUTES = [

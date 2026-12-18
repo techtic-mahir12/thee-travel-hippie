@@ -100,6 +100,7 @@ class Stamp(Base):
     __table_args__ = (UniqueConstraint("user_id", "location_id", name="uq_stamp_user_location"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    tenant_id: Mapped[int] = mapped_column(Integer, default=DEFAULT_TENANT, index=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     location_id: Mapped[int] = mapped_column(ForeignKey("locations.id"), index=True)
     collected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

@@ -54,15 +54,31 @@ export function TopBar() {
       >
         <span aria-hidden>‹</span>
       </button>
-      <nav aria-label="Breadcrumb" className="mr-auto min-w-0 truncate rounded-pill bg-night/70 px-4 py-2.5 text-sm backdrop-blur">
-        <ol className="flex items-center gap-1.5 truncate">
+      <nav
+        aria-label="Breadcrumb"
+        className="mr-auto min-w-0 rounded-pill bg-night/70 px-3 py-2.5 text-[13px] backdrop-blur sm:px-4 sm:text-sm"
+      >
+        <ol className="flex items-center gap-1 sm:gap-1.5">
+          {/* Four levels do not fit a phone: the first two collapse into "…" there (full trail from 640px). */}
+          {crumbs.length > 3 && (
+            <li aria-hidden className="shrink-0 opacity-70 sm:hidden">
+              …
+            </li>
+          )}
           {crumbs.map((c, i) => (
-            // Phones show only the current level (Back covers the rest); the full trail from 640px up.
+            // The whole trail (spec: World / Baltimore / Fells Point). Parents shrink to short labels on
+            // phones and the current level keeps the rest of the room.
             <li
               key={`${c.label}-${i}`}
-              className={`min-w-0 items-center gap-1.5 ${i < crumbs.length - 1 ? "hidden sm:flex" : "flex"}`}
+              className={`items-center gap-1 sm:gap-1.5 ${
+                crumbs.length > 3 && i < crumbs.length - 2 ? "hidden sm:flex" : "flex"
+              } ${i < crumbs.length - 1 ? "min-w-0 max-w-[4.6rem] shrink sm:max-w-none" : "min-w-0 flex-1"}`}
             >
-              {i > 0 && <span aria-hidden className="hidden opacity-50 sm:inline">/</span>}
+              {i > 0 && (
+                <span aria-hidden className="shrink-0 opacity-50">
+                  /
+                </span>
+              )}
               {c.to ? (
                 <Link to={c.to} className="truncate underline-offset-2 hover:underline">
                   {c.label}
@@ -79,7 +95,7 @@ export function TopBar() {
       {pathname !== "/passport" && (
       <Link to="/passport" className={buttonClass("secondary", "md", "shrink-0 !px-4")} aria-label={`Passport, ${count} stamps`}>
         <span aria-hidden>🛂</span>
-        <span>Passport</span>
+        <span className="hidden sm:inline">Passport</span>
         <motion.span
           key={pulse}
           initial={{ scale: pulse ? 1.7 : 1 }}

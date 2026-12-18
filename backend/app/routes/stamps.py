@@ -4,6 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app import models, schemas
+from app.adapters.checkin import get_checkin_adapter
 from app.db import get_db
 from app.deps import current_user_required
 from app.geo import haversine_km
@@ -44,6 +45,7 @@ def collect_stamp(
     stamp = db.scalar(select(models.Stamp).filter_by(user_id=user.id, location_id=loc.id))
     already = stamp is not None
     if stamp is None:
+        get_checkin_adapter(body.method).verify(user, loc)
         stamp = models.Stamp(user_id=user.id, location_id=loc.id, method=body.method)
         db.add(stamp)
         try:

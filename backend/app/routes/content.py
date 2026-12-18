@@ -61,7 +61,9 @@ def get_location(
     if loc is None:
         raise HTTPException(status_code=404, detail="We could not find that place.")
     others = db.scalars(select(models.Location).where(models.Location.id != loc.id)).all()
-    others.sort(key=lambda o: (haversine_km(loc.lat, loc.lng, o.lat, o.lng), o.name))
+    # Nearby row (spec M5): the 6 extra non-must-see spots are seeded for it, so they come first (closest
+    # first), then the nearest must-see spots fill any gap.
+    others.sort(key=lambda o: (o.is_must_see, haversine_km(loc.lat, loc.lng, o.lat, o.lng), o.name))
     collected_at = None
     if user is not None:
         stamp = db.scalar(select(models.Stamp).filter_by(user_id=user.id, location_id=loc.id))

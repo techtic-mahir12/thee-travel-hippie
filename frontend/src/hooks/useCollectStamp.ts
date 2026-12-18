@@ -1,10 +1,14 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 
+import { checkInAdapter } from "../adapters/checkin";
 import * as api from "../api";
 import { keys, useMe, useRefreshSession } from "./data";
 import { useUI } from "../state/store";
 import type { GuideLine, Location, StampResult } from "../types";
+
+/** How long the first-stamp cheer stays up before the guide points to the next spot. */
+const FIRST_STAMP_CHEER_MS = 3200;
 
 export type StampTarget = Pick<Location, "id" | "slug" | "name" | "stamp_art">;
 
@@ -46,7 +50,8 @@ export function useCollectStamp() {
       }
       let result: StampResult;
       try {
-        result = await api.collectStamp(target.id, "button");
+        await checkInAdapter.prove(); // button today; GPS or QR later (adapters/checkin.ts)
+        result = await api.collectStamp(target.id, checkInAdapter.method);
       } catch (err) {
         if (prev) qc.setQueryData(keys.location(target.slug), prev);
         ui.toast(err instanceof Error ? err.message : "That stamp didn't save. Try again.", "error");
@@ -79,18 +84,30 @@ export function useCollectStamp() {
         /* private mode: the passport may replay the press once, harmless */
       }
 
+      // Spec rule "suggest next": after EVERY stamp the guide points to the nearest uncollected must-see in the
+      // same neighborhood. The very first stamp gets its own cheer first, then the pointer follows.
+      const next = result.next_location;
+      const pointToNext = async () => {
+        if (!next) return;
+        const l = pick(await lines("next"));
+        if (l) useUI.getState().say(l.text.replace("{next}", next.name), "point-right");
+      };
       if (result.stamp_count === 1 && !result.neighborhood_complete) {
         const first = pick(await lines("first"));
-        if (first) return ui.say(first.text, "celebrate");
+        if (first) {
+          ui.say(first.text, "celebrate");
+          if (next) window.setTimeout(pointToNext, FIRST_STAMP_CHEER_MS);
+          return;
+        }
       }
       if (result.neighborhood_complete) {
         const nb = prev?.neighborhood.slug ?? qc.getQueryData<Location>(keys.location(target.slug))?.neighborhood.slug;
         const l = nb ? pick(await lines(`${nb}:complete`, "neighborhood")) : undefined;
         if (l) return ui.say(l.text, "celebrate");
       }
-      if (result.next_location) {
-        const l = pick(await lines("next"));
-        if (l) return ui.say(l.text.replace("{next}", result.next_location.name), "point-right");
+      if (next) {
+        await pointToNext();
+        return;
       }
       const generic = pick((await lines(null)).filter((x) => x.ref === null));
       if (generic) ui.say(generic.text, "celebrate");

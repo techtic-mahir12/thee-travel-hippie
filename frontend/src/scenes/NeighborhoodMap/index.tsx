@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+import { mapAdapter } from "../../adapters/map";
 import { BaltimoreMapArt } from "../../components/maps/BaltimoreMapArt";
 import {
   padBox,
@@ -71,7 +72,7 @@ function Hood({ n }: { n: Neighborhood }) {
 
   const view: Box = useMemo(() => {
     const zone = pathBox(n.map_shape);
-    return padBox(unionBox(zone, n.locations.map((l) => ({ x: l.map_x, y: l.map_y }))), 0.26, 0.3);
+    return padBox(unionBox(zone, n.locations.map((l) => mapAdapter.project(l))), 0.26, 0.3);
   }, [n.map_shape, n.locations]);
   const { ppu, cw, ch } = useFitScale(mapRef, view);
   // Pins and labels are sized in screen pixels (a little larger on big screens).
@@ -243,7 +244,7 @@ function Hood({ n }: { n: Neighborhood }) {
                     transition={pinTransition}
                     delay={0.2 + i * stagger}
                     reduced={reduced}
-                    labelShift={labelShift(toPx(l.map_x), cw, l.name)}
+                    labelShift={labelShift(toPx(mapAdapter.project(l).x), cw, l.name)}
                     onActive={() => setActiveId(l.id)}
                     onGo={() => navigate(`/l/${l.slug}`)}
                   />
@@ -298,7 +299,7 @@ function Pin({
   const lw = label.length * 0.58 * 14 + 22;
   const ly = must ? -64 : -34;
   return (
-    <g transform={`translate(${loc.map_x} ${loc.map_y}) scale(${unit})`}>
+    <g transform={`translate(${mapAdapter.project(loc).x} ${mapAdapter.project(loc).y}) scale(${unit})`}>
       <motion.g
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: -46 }}
         animate={{ opacity: 1, y: 0 }}
