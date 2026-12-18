@@ -16,10 +16,6 @@ export const ROUTES = [
   { path: "/design-system", name: "08-design-system" },
 ];
 
-export function uniqueEmail(): string {
-  // example.com: the API's email validator (correctly) rejects reserved domains such as .test on sign-up.
-  return `tester+${Date.now()}${Math.floor(Math.random() * 1e4)}@example.com`;
-}
 
 /** True when nothing is wider than the viewport (no cut-off or sideways scroll). */
 export async function expectNoHorizontalOverflow(page: Page): Promise<void> {
@@ -82,18 +78,4 @@ export async function tabTo(page: Page, name: RegExp | string, maxTabs = 60): Pr
     if (hit) return;
   }
   throw new Error(`Could not reach "${name}" with the keyboard in ${maxTabs} Tab presses`);
-}
-
-/**
- * Signs a guest up from the sign-up sheet. Contract with the UI (M8/M5): a dialog named "Sign up"
- * with labelled Name, Email and Password fields and a "Create account" button.
- */
-export async function signUpFromSheet(page: Page, email: string): Promise<void> {
-  const sheet = page.getByRole("dialog", { name: /sign up/i });
-  await expect(sheet).toBeVisible();
-  await sheet.getByLabel("Name").fill("Test Traveler");
-  await sheet.getByLabel("Email").fill(email);
-  await sheet.getByLabel("Password").fill("a-long-test-password");
-  await sheet.getByRole("button", { name: "Create account" }).click();
-  await expect(sheet).toBeHidden();
 }

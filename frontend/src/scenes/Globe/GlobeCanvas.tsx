@@ -32,6 +32,13 @@ export const ZOOM_START = 0.68;
 export const ZOOM_START_WIDE = 0.82;
 const FOV = 35;
 const TAU = Math.PI * 2;
+/**
+ * Product decision: the earth holds still. It opens facing Baltimore with the pins in front, and nothing spins it
+ * (no idle drift, no drag, wheel or pinch). Set to true to get the spin-and-zoom globe back. The cloud layer keeps
+ * drifting either way (spec: drifting clouds).
+ */
+export const GLOBE_SPINS = false;
+
 /** Browsers under automation (tests, screenshots) get no idle drift so pins hold still while being clicked. */
 const AUTOMATED = typeof navigator !== "undefined" && navigator.webdriver === true;
 
@@ -202,7 +209,7 @@ function World({ ctl, cities, pinRefs, reduced, lowEnd, onReady }: WorldProps) {
             c.rx = c.focus.rx;
             c.focus = null;
           }
-        } else if (!reduced && !AUTOMATED && !c.hovering && now - c.lastInput > 5000) {
+        } else if (GLOBE_SPINS && !reduced && !AUTOMATED && !c.hovering && now - c.lastInput > 5000) {
           c.ry += 0.045 * dt; // idle drift
         }
       }

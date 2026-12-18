@@ -5,31 +5,12 @@ Added beyond the spec's key columns: `source` (honesty rule), `highlights` and `
 (location screen).
 """
 
-from datetime import datetime, timezone
-
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
 
 DEFAULT_TENANT = 1
-
-
-def _now() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-class User(Base):
-    __tablename__ = "users"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    tenant_id: Mapped[int] = mapped_column(Integer, default=DEFAULT_TENANT, index=True)
-    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(255))
-    display_name: Mapped[str] = mapped_column(String(120))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-
-    stamps: Mapped[list["Stamp"]] = relationship(back_populates="user", cascade="all, delete-orphan")
 
 
 class City(Base):
@@ -93,21 +74,6 @@ class Location(Base):
     source: Mapped[str] = mapped_column(String(20), default="placeholder")
 
     neighborhood: Mapped[Neighborhood] = relationship(back_populates="locations")
-
-
-class Stamp(Base):
-    __tablename__ = "stamps"
-    __table_args__ = (UniqueConstraint("user_id", "location_id", name="uq_stamp_user_location"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    tenant_id: Mapped[int] = mapped_column(Integer, default=DEFAULT_TENANT, index=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
-    location_id: Mapped[int] = mapped_column(ForeignKey("locations.id"), index=True)
-    collected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    method: Mapped[str] = mapped_column(String(20), default="button")  # button | gps
-
-    user: Mapped[User] = relationship(back_populates="stamps")
-    location: Mapped[Location] = relationship()
 
 
 class GuideLine(Base):

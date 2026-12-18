@@ -8,6 +8,7 @@ import { SpeechBubble } from "../../components/SpeechBubble";
 import { StampPress } from "../../components/StampPress";
 import { useGuideLine, useLocation } from "../../hooks/data";
 import { useCollectStamp } from "../../hooks/useCollectStamp";
+import { usePassportStore } from "../../state/passportStore";
 import { useUI } from "../../state/store";
 import type { Location } from "../../types";
 
@@ -40,7 +41,8 @@ function Mark() {
 
 function Content({ loc }: { loc: Location }) {
   const { collect, busy } = useCollectStamp();
-  const collected = !!loc.collected_at;
+  const stamp = usePassportStore((st) => st.stamps[loc.slug]);
+  const collected = !!stamp;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}`;
   const hoursHasNote = /check hours/i.test(loc.hours_text);
 
@@ -81,7 +83,7 @@ function Content({ loc }: { loc: Location }) {
             </span>
             <div className="min-w-0">
               <p className="font-display text-lg font-semibold">Collected</p>
-              <p className="text-base text-ink-soft">Collected on {formatDate(loc.collected_at!)}</p>
+              <p className="text-base text-ink-soft">Collected on {formatDate(stamp!.collected_at)}</p>
             </div>
           </div>
         ) : (

@@ -2,15 +2,14 @@ import { AnimatePresence } from "framer-motion";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 
-import { AuthSheet } from "./components/AuthSheet";
 import { Guide } from "./components/Guide";
 import { ToastHost } from "./components/ToastHost";
 import { TopBar } from "./components/TopBar";
 import Welcome from "./scenes/Welcome";
 import { useUI } from "./state/store";
 
-// Only the landing screen ships in the first chunk (spec S4: LCP < 2.5 s, initial JS budget).
-// Three.js is the biggest chunk; the welcome screen preloads it while the visitor reads.
+// Only the landing screen ships in the first chunk (spec S4: LCP < 2.5 s). Three.js is the biggest chunk; the
+// landing page preloads it while the visitor reads.
 const GlobeScene = lazy(() => import("./scenes/Globe"));
 const CityMap = lazy(() => import("./scenes/CityMap"));
 const NeighborhoodMap = lazy(() => import("./scenes/NeighborhoodMap"));
@@ -65,7 +64,6 @@ export default function App() {
         </AnimatePresence>
       </Suspense>
       <Guide />
-      <AuthSheet />
       <ToastHost />
     </>
   );

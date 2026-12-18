@@ -44,7 +44,6 @@
   {"context": "stamp", "ref": "18", "text": "All eighteen stamps! You've done Baltimore. I'm so proud.", "animation_state": "celebrate", "source": "placeholder"},
   {"context": "stamp", "ref": "passport", "text": "This is your passport. Every stamp is a place you've really been.", "animation_state": "tip", "source": "placeholder"},
   {"context": "stamp", "ref": "passport", "text": "Empty slots are just adventures waiting to happen.", "animation_state": "tip", "source": "placeholder"},
-  {"context": "stamp", "ref": "signup", "text": "Make an account to keep this stamp safe, and your passport follows you anywhere.", "animation_state": "greet", "source": "placeholder"},
   {"context": "stamp", "ref": "error", "text": "Hmm, that didn't save. Check your connection and try again.", "animation_state": "idle", "source": "placeholder"},
   {"context": "stamp", "ref": "already", "text": "You've already got this one. Time to find the next!", "animation_state": "point-right", "source": "placeholder"}
 ]

@@ -10,7 +10,7 @@ import { useCities, useGuideLine } from "../../hooks/data";
 import { useUI } from "../../state/store";
 import { duration, ease } from "../../tokens/motion";
 import type { City } from "../../types";
-import GlobeCanvas, { type Ctl, facing, ZOOM_MAX, ZOOM_MIN, ZOOM_START, ZOOM_START_WIDE } from "./GlobeCanvas";
+import GlobeCanvas, { type Ctl, facing, GLOBE_SPINS, ZOOM_MAX, ZOOM_MIN, ZOOM_START, ZOOM_START_WIDE } from "./GlobeCanvas";
 import { Pin, PIN_CSS } from "./Pin";
 import { StaticGlobe } from "./StaticGlobe";
 
@@ -42,7 +42,7 @@ class Boundary extends Component<{ fallback: ReactNode; onError: () => void; chi
 function newCtl(reduced: boolean): Ctl {
   const start = facing(39.29, -76.61);
   return {
-    ry: start.ry + 0.9,
+    ry: GLOBE_SPINS ? start.ry + 0.9 : start.ry, // still globe: already facing Baltimore, nothing eases into place
     rx: start.rx,
     vy: 0,
     vx: 0,
@@ -53,7 +53,7 @@ function newCtl(reduced: boolean): Ctl {
     zoomTarget: innerWidth > innerHeight ? ZOOM_START_WIDE : ZOOM_START,
     flyDistance: null,
     fly: null,
-    focus: reduced ? null : facing(39.29, -76.61),
+    focus: reduced || !GLOBE_SPINS ? null : facing(39.29, -76.61),
     pinFade: 1,
   };
 }
@@ -94,7 +94,7 @@ export default function GlobeScene() {
     () => [...(citiesQ.data ?? [])].sort((a, b) => Number(b.status === "live") - Number(a.status === "live")),
     [citiesQ.data],
   );
-  const globeLine = useGuideLine("city", "globe", { text: "Spin the globe and tap Baltimore. I'll show you around!", state: "point-right" });
+  const globeLine = useGuideLine("city", "globe", { text: "Tap the glowing pin. Baltimore is waiting!", state: "point-right" });
 
   const [soon, setSoon] = useState<City | null>(null);
   const say = useUI((s) => s.say);
@@ -160,6 +160,7 @@ export default function GlobeScene() {
   );
 
   const onPinFocus = useCallback((city: City) => {
+    if (!GLOBE_SPINS) return;
     const c = ctl.current;
     c.focus = facing(city.lat, city.lng);
     c.vy = c.vx = 0;
@@ -170,7 +171,7 @@ export default function GlobeScene() {
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = stage.current;
-    if (!el || !webgl) return;
+    if (!el || !webgl || !GLOBE_SPINS) return; // still globe: no drag, wheel, pinch or arrow-key spinning
     const c = ctl.current;
     const pointers = new Map<number, { x: number; y: number }>();
     let last = { x: 0, y: 0, t: 0 };
@@ -306,7 +307,7 @@ export default function GlobeScene() {
       <h1 className="sr-only">Choose a city on the globe</h1>
 
       {/* Stage: the canvas draws the world; the pin buttons are laid over it. */}
-      <div ref={stage} className="absolute inset-0 touch-none select-none" style={{ cursor: webgl ? "grab" : undefined }}>
+      <div ref={stage} className="absolute inset-0 touch-none select-none" style={{ cursor: webgl && GLOBE_SPINS ? "grab" : undefined }}>
         {webgl ? (
           <Boundary fallback={fallback} onError={() => setWebgl(false)}>
             <div
@@ -350,7 +351,7 @@ export default function GlobeScene() {
       {/* Plain-language hint. Sits under the top bar, never over the pins. */}
       <div className="pointer-events-none absolute inset-x-0 top-[72px] flex justify-center px-4 text-center sm:top-20">
         <p className="rounded-pill bg-night/70 px-4 py-2 text-sm text-paper backdrop-blur-sm">
-          {webgl ? "Drag to spin the globe. Tap a pin to go there." : "Tap a pin to go there."}
+          {webgl && GLOBE_SPINS ? "Drag to spin the globe. Tap a pin to go there." : "Tap a pin to go there."}
         </p>
       </div>
 

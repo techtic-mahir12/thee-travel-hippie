@@ -1,7 +1,7 @@
 /**
- * Tiny geography kit shared by the Welcome globe, the static fallback globe and the 3D texture.
+ * Tiny geography kit shared by the globe, the static fallback globe and the 3D texture.
  * Continents are hand-simplified outlines (lng, lat): this is an illustration, not a map.
- * No dependencies, so Welcome can import it without pulling in three.js.
+ * No dependencies, so it can be imported without pulling in three.js.
  */
 export type Pt = [number, number]; // [lng, lat] in degrees
 

@@ -4,8 +4,6 @@ import { fileURLToPath } from "node:url";
 
 import { expect, test } from "@playwright/test";
 
-import { API, uniqueEmail } from "./helpers";
-
 const BACKEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../backend");
 const PY = path.join(BACKEND, ".venv/bin/python");
 
@@ -30,12 +28,7 @@ test("[S6] a location added to the seed appears as a pin and a passport slot", a
     await page.reload();
     await expect(page.getByRole("link", { name: /Late addition test spot/ }).first()).toBeVisible();
 
-    // Passport shows an (empty) slot for it, named by the location, without a stamp. The passport needs an
-    // account (guests see the "waiting" screen), so sign up first; the cookie is shared with the page.
-    const signup = await page.request.post(`${API}/api/auth/signup`, {
-      data: { email: uniqueEmail(), password: "a-long-test-password", display_name: "S6 Tester" },
-    });
-    expect(signup.ok(), `signup failed: ${signup.status()}`).toBeTruthy();
+    // Passport shows an (empty) slot for it, named by the location, without a stamp.
     await page.goto("/passport");
     await expect(page.getByText("Late addition test spot").first()).toBeVisible();
   } finally {

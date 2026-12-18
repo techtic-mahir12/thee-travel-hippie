@@ -18,13 +18,14 @@ function useStars() {
     return Array.from({ length: 34 }, (_, i) => ({
       id: i,
       left: rnd() * 100,
-      top: rnd() * 28,
+      top: rnd() * 46,
       size: 2 + Math.round(rnd() * 2),
       tone: rnd() > 0.82 ? "bg-sun" : "bg-paper/80",
     }));
   }, []);
 }
 
+/** The landing page (/): Mabel greets the traveler and one button opens the globe. */
 export default function Welcome() {
   const navigate = useNavigate();
   const reduced = !!useReducedMotion();
@@ -93,16 +94,16 @@ export default function Welcome() {
       >
         <StaticGlobe
           marker
-          lng0={-70}
+          lng0={-48}
           lat0={22}
-          className="absolute bottom-[calc(var(--g)*var(--o))] left-0 w-[var(--g)] -translate-x-1/2 [--g:min(165vw,112dvh)] [--o:-0.5] md:[--o:-0.57]"
+          className="absolute bottom-[calc(var(--g)*-0.57)] left-0 w-[var(--g)] -translate-x-1/2 [--g:min(150vw,118dvh)]"
         />
       </motion.div>
 
-      <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-5xl flex-col items-center px-6 pt-[13dvh] text-center sm:pt-[11dvh]">
+      <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-3xl flex-col items-center px-6 pt-[13dvh] text-center sm:pt-[11dvh]">
         <motion.h1
           {...rise(0.45)}
-          className="-rotate-2 text-balance text-[clamp(2.9rem,10.5vw,5.6rem)] font-extrabold leading-[0.95] text-paper"
+          className="-rotate-2 text-balance text-[clamp(2.9rem,10.5vw,6.4rem)] font-extrabold leading-[0.95] text-paper"
           style={{ textShadow: "4px 4px 0 var(--color-primary)" }}
         >
           Thee Travel Hippie

@@ -20,7 +20,7 @@ def load(name: str):
 def main() -> int:
     strict_images = "--strict-images" in sys.argv
     cities, hoods = load("cities.json"), load("neighborhoods.json")
-    locs, lines, users = load("locations.json"), load("guide_lines.json"), load("users.json")
+    locs, lines = load("locations.json"), load("guide_lines.json")
     late = load("planted/late_location.json")
     results: list[tuple[str, bool, str]] = []
 
@@ -35,7 +35,7 @@ def main() -> int:
     check("3 must-see per neighborhood", all(n == 3 for n in per_zone))
     check("6 nearby (non must-see) locations", len(locs) - len(must) == 6, f"got {len(locs) - len(must)}")
     check("about 40 guide lines (36-44)", 36 <= len(lines) <= 44, f"got {len(lines)}")
-    everything = [*cities, *hoods, *locs, *lines, *users, *late]
+    everything = [*cities, *hoods, *locs, *lines, *late]
     check("every record has source=placeholder", all(r.get("source") == "placeholder" for r in everything))
     check("no invented hours", all(x["hours_text"] == "Check hours before you go" for x in locs))
     check("unique location slugs", len({x["slug"] for x in locs}) == len(locs))
@@ -75,15 +75,7 @@ def main() -> int:
              if ((a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2) ** 0.5 < 40]
     check("no two pins closer than 40px", not close, str(close))
 
-    demo = users[0]
     stamp_hoods = {x["slug"]: x["neighborhood"] for x in locs}
-    per_hood: dict[str, int] = {}
-    for s in demo["stamps"]:
-        h = stamp_hoods[s["location"]]
-        per_hood[h] = per_hood.get(h, 0) + 1
-    ok_demo = len(demo["stamps"]) == 4 and len(per_hood) == 2
-    check("demo user: 4 stamps in 2 neighborhoods", ok_demo, str(per_hood))
-    check("planted: one neighborhood fully stamped", 3 in per_hood.values())
     long_case = any(len(x["name"]) > 60 and len(x["description"]) > 500 for x in locs)
     check("planted: very long name/description", long_case)
     check("planted: location with no hero image", any(x["hero_image"] is None for x in locs))

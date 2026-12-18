@@ -44,8 +44,8 @@ const scenarios = [
     id: "page-turn",
     label: "Passport page-turn",
     start: "/passport",
-    // The passport needs an account: use the seeded demo user (4 stamps).
-    login: { email: "demo@travel-poc.test", password: "explore-demo-1" },
+    // No accounts: the passport is this browser's stamps. Pre-fill 4 stamps in 2 neighborhoods.
+    stamps: ["broadway-square-waterfront", "broadway-market", "frederick-douglass-isaac-myers-maritime-park", "national-aquarium"],
     ready: (page) => page.getByRole("button", { name: /next page/i }).waitFor({ timeout: 8000 }),
     act: async (page) => {
       for (let i = 0; i < 3; i++) {
@@ -57,9 +57,12 @@ const scenarios = [
 ];
 
 async function measure(page, scenario) {
-  if (scenario.login) {
-    const res = await page.request.post(`${UI}/api/auth/login`, { data: scenario.login });
-    if (!res.ok()) throw new Error(`demo login failed: ${res.status()}`);
+  if (scenario.stamps) {
+    await page.addInitScript((slugs) => {
+      const stamps = {};
+      for (const slug of slugs) stamps[slug] = { collected_at: new Date().toISOString(), method: "button" };
+      localStorage.setItem("tth-passport-v1", JSON.stringify({ state: { stamps }, version: 0 }));
+    }, scenario.stamps);
   }
   await page.goto(`${UI}${scenario.start}`);
   await scenario.ready(page);

@@ -35,15 +35,9 @@ class Settings(BaseSettings):
         return value
     anthropic_api_key: str = ""
     llm_model: str = "claude-sonnet-5-5"
-    jwt_secret: str = ""
-    session_days: int = 14
 
     @model_validator(mode="after")
     def _check_database_url(self) -> "Settings":
-        if not self.jwt_secret:
-            if self.app_env != "local":
-                raise ValueError(f"APP_ENV={self.app_env} requires JWT_SECRET to be set.")
-            self.jwt_secret = "local-dev-only-secret-change-me-0123456789"
         if self.app_env == "local":
             if not self.database_url:
                 logger.warning(

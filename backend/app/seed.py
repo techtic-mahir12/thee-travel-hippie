@@ -12,7 +12,6 @@ from sqlalchemy.orm import Session
 
 from app import models
 from app.db import Base, SessionLocal, engine
-from app.security import hash_password
 
 SEED_DIR = Path(__file__).resolve().parents[2] / "data" / "seed"
 
@@ -68,32 +67,13 @@ def load_guide_lines(db: Session) -> None:
     db.flush()
 
 
-def load_users(db: Session) -> None:
-    for item in _read("users.json"):
-        user = db.scalar(select(models.User).filter_by(email=item["email"]))
-        if user is None:
-            user = models.User(
-                email=item["email"],
-                display_name=item["display_name"],
-                password_hash=hash_password(item["password"]),
-            )
-            db.add(user)
-            db.flush()
-        for stamp in item.get("stamps", []):
-            loc = db.scalar(select(models.Location).filter_by(slug=stamp["location"]))
-            where = {"user_id": user.id, "location_id": loc.id}
-            _upsert(db, models.Stamp, where, {"method": stamp["method"]})
-    db.flush()
-
-
 def remove_late() -> None:
-    """Delete the planted S6 location (and any stamps on it) so tests can start from a clean seed."""
+    """Delete the planted S6 location so tests can start from a clean seed."""
     late = json.loads((SEED_DIR / "planted" / "late_location.json").read_text("utf-8"))
     with SessionLocal() as db:
         for item in late:
             loc = db.scalar(select(models.Location).filter_by(slug=item["slug"]))
             if loc is not None:
-                db.query(models.Stamp).filter_by(location_id=loc.id).delete()
                 db.delete(loc)
         db.commit()
 
@@ -107,15 +87,12 @@ def seed(include_late: bool = False) -> dict[str, int]:
         if include_late:
             load_locations(db, json.loads((SEED_DIR / "planted" / "late_location.json").read_text("utf-8")))
         load_guide_lines(db)
-        load_users(db)
         db.commit()
         return {
             "cities": db.query(models.City).count(),
             "neighborhoods": db.query(models.Neighborhood).count(),
             "locations": db.query(models.Location).count(),
             "guide_lines": db.query(models.GuideLine).count(),
-            "users": db.query(models.User).count(),
-            "stamps": db.query(models.Stamp).count(),
         }
 
 

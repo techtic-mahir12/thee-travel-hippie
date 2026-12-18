@@ -8,13 +8,6 @@ export interface Toast {
   tone: "success" | "info" | "error";
 }
 
-/** A stamp the guest tried to collect; kept in memory until they sign up (spec: guest stamp is kept). */
-export interface PendingStamp {
-  locationId: number;
-  locationSlug: string;
-  locationName: string;
-}
-
 interface UIState {
   /** +1 when navigating deeper (zoom in), -1 when going back (zoom out). */
   direction: 1 | -1;
@@ -25,13 +18,6 @@ interface UIState {
   say: (text: string | null, state?: GuideState) => void;
   setGuideState: (state: GuideState) => void;
   setGuideMinimized: (minimized: boolean) => void;
-
-  pendingStamp: PendingStamp | null;
-  setPendingStamp: (p: PendingStamp | null) => void;
-
-  authSheet: "closed" | "signup" | "signin";
-  openAuth: (mode: "signup" | "signin") => void;
-  closeAuth: () => void;
 
   /** Bumped after a stamp lands so the passport button count can tick. */
   stampPulse: number;
@@ -56,13 +42,6 @@ export const useUI = create<UIState>((set) => ({
   say: (text, state = "tip") => set((s) => ({ guide: { ...s.guide, text, state } })),
   setGuideState: (state) => set((s) => ({ guide: { ...s.guide, state } })),
   setGuideMinimized: (minimized) => set((s) => ({ guide: { ...s.guide, minimized } })),
-
-  pendingStamp: null,
-  setPendingStamp: (pendingStamp) => set({ pendingStamp }),
-
-  authSheet: "closed",
-  openAuth: (mode) => set({ authSheet: mode }),
-  closeAuth: () => set({ authSheet: "closed" }),
 
   stampPulse: 0,
   pulseStamp: () => set((s) => ({ stampPulse: s.stampPulse + 1 })),

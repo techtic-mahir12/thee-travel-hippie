@@ -1,11 +1,5 @@
 // Mirrors docs/api-contract.md. Keep in sync with the backend.
 
-export interface User {
-  id: number;
-  email: string;
-  display_name: string;
-}
-
 export interface City {
   slug: string;
   name: string;
@@ -56,7 +50,6 @@ export interface Location extends LocationSummary {
   source: string;
   neighborhood: { slug: string; name: string; color_token: string };
   nearby: LocationSummary[];
-  collected_at: string | null;
 }
 
 export interface GuideLine {
@@ -69,11 +62,8 @@ export interface GuideLine {
 
 export type GuideState = "idle" | "greet" | "point-left" | "point-right" | "celebrate" | "tip" | "sleepy";
 
+/** What collecting a stamp tells the UI (computed in the browser, see hooks/useCollectStamp.ts). */
 export interface StampResult {
-  id: number;
-  location_id: number;
-  collected_at: string;
-  method: "button" | "gps";
   already_collected: boolean;
   stamp_count: number;
   neighborhood_complete: boolean;
@@ -98,7 +88,3 @@ export interface Passport {
   neighborhoods: PassportNeighborhood[];
 }
 
-export interface Me {
-  user: User | null;
-  stamp_count: number;
-}

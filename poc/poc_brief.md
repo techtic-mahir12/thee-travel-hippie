@@ -39,6 +39,7 @@ S1 and S2 testers must not have seen the build or the designs.
 - Passport with stamps and progress; animated guide (greet, point, celebrate, tip, sleepy)
 - Animated environments, one effect per level; simple email accounts; database of locations and stamps
 - Responsive web; one-page design system (`/design-system`)
+- ~~Simple email accounts~~ removed by decision (see above)
 
 **Stub / fake:**
 - Stamp by real GPS check-in: the button collects the stamp; a `CheckInAdapter` is shaped for GPS
@@ -49,6 +50,13 @@ content admin for the client to add locations.
 
 **Defer:** more cities beyond Baltimore; native iOS and Android; bookings, payments and sponsored locations;
 social features; offline mode, analytics, SEO, security hardening.
+
+## Product decisions after the spec (by the owner, Dec 18 2026)
+- **No accounts, no login, no sign-up** anywhere (frontend and backend). The passport is saved in the visitor's browser
+  (localStorage) and works with one tap. Consequence: spec P9 ("passport follows you to another device") and the
+  sign-up sheet (screen 6) are dropped; S7 now means "stamps survive a reload in this browser".
+- **The welcome page stays the home page (`/`)**; the globe (`/globe`) holds still: it opens facing Baltimore with the pins
+  in front and nothing spins it (flag `GLOBE_SPINS` in `GlobeCanvas.tsx` turns the old spin and drag back on).
 
 ## Assumptions
 - Palette, type and guide character (a blue crab named Mabel) are our proposal until the client sends brand guidelines.

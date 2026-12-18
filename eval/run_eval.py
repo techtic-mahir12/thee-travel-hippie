@@ -124,7 +124,7 @@ def build_rows() -> list[dict]:
     for sid, name, target in (
         ("S5", "Responsive layout", "8 screens at 375/768/1440, no overflow"),
         ("S6", "Data-driven locations", "new seed row shows on map + passport"),
-        ("S7", "Passport persists", "stamps survive sign-out + 2nd browser"),
+        ("S7", "Passport persists (this browser)", "stamps survive reload; no accounts"),
     ):
         status, detail = verdict(tags.get(sid))
         add(sid, name, target, status, detail)

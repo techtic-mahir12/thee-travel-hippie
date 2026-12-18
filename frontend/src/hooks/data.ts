@@ -1,21 +1,19 @@
-import { useEffect } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import * as api from "../api";
+import { LIVE_CITY, usePassportStore } from "../state/passportStore";
 import { useUI } from "../state/store";
-import type { GuideState } from "../types";
+import type { GuideState, Passport } from "../types";
 
 export const keys = {
-  me: ["me"] as const,
   cities: ["cities"] as const,
   city: (slug: string) => ["city", slug] as const,
   neighborhood: (slug: string) => ["neighborhood", slug] as const,
   location: (slug: string) => ["location", slug] as const,
-  passport: ["passport"] as const,
   guide: (context?: string, ref?: string | null) => ["guide", context ?? "", ref ?? ""] as const,
 };
 
-export const useMe = () => useQuery({ queryKey: keys.me, queryFn: api.getMe, staleTime: 60_000 });
 export const useCities = () => useQuery({ queryKey: keys.cities, queryFn: api.getCities });
 export const useCity = (slug: string) => useQuery({ queryKey: keys.city(slug), queryFn: () => api.getCity(slug) });
 // `enabled: !!slug` so callers like the TopBar can pass "" without firing a 404 request.
@@ -24,36 +22,55 @@ export const useNeighborhood = (slug: string) =>
 export const useLocation = (slug: string) =>
   useQuery({ queryKey: keys.location(slug), queryFn: () => api.getLocation(slug), enabled: !!slug });
 
-/** Passport needs a signed-in user; guests get `data: undefined` (no request, no 401 noise). */
+/**
+ * The passport, computed in the browser: the city's must-see locations (from the API) plus the stamps saved in
+ * this browser (state/passportStore.ts). No accounts. Same shape the passport screens always used.
+ */
 export function usePassport() {
-  const me = useMe();
-  return useQuery({
-    queryKey: keys.passport,
-    queryFn: api.getPassport,
-    enabled: !!me.data?.user,
-  });
+  const city = useCity(LIVE_CITY);
+  const stamps = usePassportStore((s) => s.stamps);
+  const data = useMemo<Passport | undefined>(() => {
+    if (!city.data) return undefined;
+    const neighborhoods = [...city.data.neighborhoods]
+      .sort((a, b) => a.order - b.order)
+      .map((n) => {
+        const slots = n.locations
+          .filter((l) => l.is_must_see)
+          .map((l) => ({ location: l, collected_at: stamps[l.slug]?.collected_at ?? null }));
+        const collected = slots.filter((x) => x.collected_at).length;
+        return {
+          slug: n.slug,
+          name: n.name,
+          color_token: n.color_token,
+          order: n.order,
+          collected,
+          total: slots.length,
+          complete: slots.length > 0 && collected === slots.length,
+          slots,
+        };
+      });
+    return {
+      display_name: "Traveler",
+      stamp_count: neighborhoods.reduce((sum, n) => sum + n.collected, 0),
+      total_must_see: neighborhoods.reduce((sum, n) => sum + n.total, 0),
+      neighborhoods,
+    };
+  }, [city.data, stamps]);
+  return { data, isLoading: city.isLoading, isError: city.isError, refetch: city.refetch };
 }
 
-/** After sign-in, sign-out or a new stamp: refresh everything that depends on the session. */
-export function useRefreshSession() {
-  const qc = useQueryClient();
-  return () => {
-    qc.invalidateQueries({ queryKey: keys.me });
-    qc.invalidateQueries({ queryKey: keys.passport });
-    qc.invalidateQueries({ queryKey: ["location"] });
-    qc.invalidateQueries({ queryKey: ["neighborhood"] });
-    qc.invalidateQueries({ queryKey: ["city"] });
-  };
-}
+/** How many stamps this browser has (every stamp, must-see or not). */
+export const useStampCount = () => usePassportStore((s) => Object.keys(s.stamps).length);
 
-/** Set of location ids the signed-in user has stamped (empty for guests). Use for pin "collected" state. */
+/** Ids of the locations stamped in this browser. Use for the pins' "collected" state. */
 export function useCollectedIds(): Set<number> {
-  const passport = usePassport().data;
-  const ids = new Set<number>();
-  passport?.neighborhoods.forEach((n) =>
-    n.slots.forEach((s) => s.collected_at && ids.add(s.location.id)),
-  );
-  return ids;
+  const city = useCity(LIVE_CITY).data;
+  const stamps = usePassportStore((s) => s.stamps);
+  return useMemo(() => {
+    const ids = new Set<number>();
+    city?.neighborhoods.forEach((n) => n.locations.forEach((l) => stamps[l.slug] && ids.add(l.id)));
+    return ids;
+  }, [city, stamps]);
 }
 
 /**

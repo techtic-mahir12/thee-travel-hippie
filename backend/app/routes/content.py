@@ -4,7 +4,6 @@ from sqlalchemy.orm import Session
 
 from app import models, schemas
 from app.db import get_db
-from app.deps import current_user_optional
 from app.geo import haversine_km
 
 router = APIRouter(prefix="/api", tags=["content"])
@@ -54,9 +53,7 @@ def get_neighborhood(slug: str, db: Session = Depends(get_db)):
 
 
 @router.get("/locations/{slug}", response_model=schemas.Location)
-def get_location(
-    slug: str, db: Session = Depends(get_db), user: models.User | None = Depends(current_user_optional)
-):
+def get_location(slug: str, db: Session = Depends(get_db)):
     loc = db.scalar(select(models.Location).filter_by(slug=slug))
     if loc is None:
         raise HTTPException(status_code=404, detail="We could not find that place.")
@@ -64,10 +61,6 @@ def get_location(
     # Nearby row (spec M5): the 6 extra non-must-see spots are seeded for it, so they come first (closest
     # first), then the nearest must-see spots fill any gap.
     others.sort(key=lambda o: (o.is_must_see, haversine_km(loc.lat, loc.lng, o.lat, o.lng), o.name))
-    collected_at = None
-    if user is not None:
-        stamp = db.scalar(select(models.Stamp).filter_by(user_id=user.id, location_id=loc.id))
-        collected_at = stamp.collected_at if stamp else None
     hood = loc.neighborhood
     return schemas.Location(
         **summary(loc).model_dump(),
@@ -76,5 +69,4 @@ def get_location(
         lat=loc.lat, lng=loc.lng, source=loc.source,
         neighborhood=schemas.NeighborhoodRef(slug=hood.slug, name=hood.name, color_token=hood.color_token),
         nearby=[summary(o) for o in others[:2]],
-        collected_at=collected_at,
     )

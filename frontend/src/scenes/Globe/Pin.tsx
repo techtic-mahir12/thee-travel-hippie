@@ -31,7 +31,7 @@ interface Props {
 
 /**
  * One real, focusable button per city. Its accessible name is just the city name (the dot and ring are
- * decorative). The 44px square is the touch target; the dot and label are drawn inside it.
+ * decorative). The 44px square around the dot AND the name label are all the same button: tapping either works.
  */
 export const Pin = forwardRef<HTMLButtonElement, Props>(function Pin({ city, onPick, onFocus, className = "", style }, ref) {
   const live = city.status === "live";
@@ -64,8 +64,9 @@ export const Pin = forwardRef<HTMLButtonElement, Props>(function Pin({ city, onP
           }`}
         />
       </span>
+      {/* The label is part of the button: clicking the name goes to the city just like clicking the dot. */}
       <span
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-chip px-2.5 py-1 font-display text-sm font-semibold ${
+        className={`absolute top-1/2 -translate-y-1/2 cursor-pointer whitespace-nowrap rounded-chip px-2.5 py-1 font-display text-sm font-semibold transition-transform duration-[var(--dur-quick)] group-hover:scale-105 ${
           side === "right" ? "left-[calc(50%+14px)]" : "right-[calc(50%+14px)]"
         } ${live ? "bg-paper text-ink shadow-paper" : "bg-night/75 text-paper/90 backdrop-blur-sm"}`}
       >

@@ -4,16 +4,19 @@
 set -u
 cd "$(dirname "$0")"
 ROOT=$(cd .. && pwd)
-export APP_ENV=local DATABASE_URL="sqlite:///./perf_poc.db"
+# Own ports so it never clashes with (or measures) a dev server you have running.
+API_PORT=${PERF_API_PORT:-8210}
+UI_PORT=${PERF_UI_PORT:-5210}
+export APP_ENV=local DATABASE_URL="sqlite:///./perf_poc.db" API_PORT UI_URL="http://localhost:$UI_PORT"
 
-(cd "$ROOT/backend" && .venv/bin/python -m app.seed >/dev/null && exec .venv/bin/uvicorn app.main:app --port 8000 --log-level warning) &
+(cd "$ROOT/backend" && .venv/bin/python -m app.seed >/dev/null && exec .venv/bin/uvicorn app.main:app --port $API_PORT --log-level warning) &
 API_PID=$!
-(cd "$ROOT/frontend" && exec npx vite --port 5173 --strictPort >/dev/null 2>&1) &
+(cd "$ROOT/frontend" && exec npx vite --port $UI_PORT --strictPort >/dev/null 2>&1) &
 UI_PID=$!
 trap 'kill $API_PID $UI_PID 2>/dev/null; pkill -P $UI_PID 2>/dev/null' EXIT
 
 for _ in $(seq 1 60); do
-  curl -sf http://localhost:8000/api/health >/dev/null && curl -sf http://localhost:5173 >/dev/null && break
+  curl -sf http://localhost:$API_PORT/api/health >/dev/null && curl -sf http://localhost:$UI_PORT >/dev/null && break
   sleep 1
 done
 

@@ -175,11 +175,11 @@ export function ComponentSection() {
         <Specimen title="Sheet" note="Bottom sheet on phones, centered card on larger screens. Esc and backdrop close it; focus returns.">
           <Button onClick={() => setSheet(true)}>Open demo sheet</Button>
           <Sheet open={sheet} label="Demo sheet" onClose={() => setSheet(false)}>
-            <h3 className="text-xl font-bold">Keep your stamps</h3>
-            <p className="mb-5 mt-2 text-ink-soft">Make an account and the stamp you just earned goes in your passport.</p>
+            <h3 className="text-xl font-bold">Savannah is coming soon</h3>
+            <p className="mb-5 mt-2 text-ink-soft">We are still collecting the stories worth a stop. Baltimore is ready for you now.</p>
             <div className="flex flex-wrap gap-3">
-              <Button onClick={() => setSheet(false)}>Sign up</Button>
-              <Button variant="secondary" onClick={() => setSheet(false)}>Not now</Button>
+              <Button onClick={() => setSheet(false)}>Explore Baltimore</Button>
+              <Button variant="secondary" onClick={() => setSheet(false)}>Back to the globe</Button>
             </div>
           </Sheet>
         </Specimen>
@@ -204,7 +204,7 @@ export function ComponentSection() {
           </div>
         </Specimen>
 
-        <Specimen title="Top bar" note="Fixed at the top of every screen except Welcome, and visible on this page.">
+        <Specimen title="Top bar" note="Fixed at the top of every screen (the back button is hidden on the home globe), and visible on this page.">
           <p className="text-ink-soft">
             Back button, breadcrumb and the passport button with the stamp count. It sits on night at 70% so maps and
             photos show through. Spec: <Token>TopBar.tsx</Token>. Scroll up to see it live.

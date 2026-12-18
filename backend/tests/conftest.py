@@ -14,18 +14,9 @@ from app.seed import seed  # noqa: E402
 
 @pytest.fixture()
 def client():
-    """Fresh, seeded test database and a cookie-keeping client for every test."""
+    """Fresh, seeded test database for every test."""
     assert engine.url.drivername.startswith("sqlite") or os.environ.get("TEST_DATABASE_URL")
     Base.metadata.drop_all(bind=engine)
     seed()
     with TestClient(app) as c:
         yield c
-
-
-def new_client() -> TestClient:
-    """A second client with its own cookie jar."""
-    return TestClient(app)
-
-
-def signup(c: TestClient, email: str = "a@example.com", password: str = "long-password-1"):
-    return c.post("/api/auth/signup", json={"email": email, "password": password, "display_name": "Ann"})

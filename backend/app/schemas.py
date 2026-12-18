@@ -1,36 +1,6 @@
 """Pydantic response and request shapes. Mirrors docs/api-contract.md."""
 
-from datetime import datetime
-from typing import Literal
-
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
-
-
-class UserOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    email: str
-    display_name: str
-
-
-class SignupIn(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=8, max_length=200)
-    display_name: str = Field(min_length=1, max_length=120)
-
-
-class LoginIn(BaseModel):
-    email: str
-    password: str
-
-
-class UserEnvelope(BaseModel):
-    user: UserOut
-
-
-class MeOut(BaseModel):
-    user: UserOut | None
-    stamp_count: int
+from pydantic import BaseModel, ConfigDict
 
 
 class LocationSummary(BaseModel):
@@ -66,7 +36,6 @@ class Location(LocationSummary):
     source: str
     neighborhood: NeighborhoodRef
     nearby: list[LocationSummary]
-    collected_at: datetime | None
 
 
 class Neighborhood(BaseModel):
@@ -100,42 +69,3 @@ class GuideLine(BaseModel):
     ref: str | None
     text: str
     animation_state: str
-
-
-class StampIn(BaseModel):
-    location_id: int
-    method: Literal["button", "gps"] = "button"
-
-
-class StampResult(BaseModel):
-    id: int
-    location_id: int
-    collected_at: datetime
-    method: str
-    already_collected: bool
-    stamp_count: int
-    neighborhood_complete: bool
-    next_location: LocationSummary | None
-
-
-class PassportSlot(BaseModel):
-    location: LocationSummary
-    collected_at: datetime | None
-
-
-class PassportNeighborhood(BaseModel):
-    slug: str
-    name: str
-    color_token: str
-    order: int
-    collected: int
-    total: int
-    complete: bool
-    slots: list[PassportSlot]
-
-
-class Passport(BaseModel):
-    display_name: str
-    stamp_count: int
-    total_must_see: int
-    neighborhoods: list[PassportNeighborhood]

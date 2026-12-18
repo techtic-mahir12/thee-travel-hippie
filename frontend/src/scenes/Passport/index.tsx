@@ -9,7 +9,7 @@ import { Spread } from "../../components/passport/Spread";
 import { ProgressBar } from "../../components/ProgressBar";
 import { Scene } from "../../components/Scene";
 import { StampPress } from "../../components/StampPress";
-import { useCity, useGuideLine, useMe, usePassport } from "../../hooks/data";
+import { useCity, useGuideLine, usePassport } from "../../hooks/data";
 import { useUI } from "../../state/store";
 import { ease } from "../../tokens/motion";
 import type { LocationSummary, Passport } from "../../types";
@@ -30,49 +30,9 @@ function collectedIds(p: Passport): number[] {
 }
 
 export default function PassportScene() {
-  const me = useMe();
+  // No accounts: the passport is this browser's stamps (state/passportStore.ts), so it is always available.
   const passport = usePassport();
-  const openAuth = useUI((s) => s.openAuth);
   useGuideLine("stamp", "passport");
-
-  if (me.isLoading) {
-    return (
-      <Scene className="bg-night text-paper" label="Passport">
-        <div className="mx-auto max-w-5xl px-4 pt-24">
-          <div className="h-[420px] animate-pulse rounded-[22px] bg-paper/10" aria-label="Loading your passport" role="status" />
-        </div>
-      </Scene>
-    );
-  }
-
-  if (!me.data?.user) {
-    return (
-      <Scene className="bg-night text-paper" label="Passport">
-        <div className="mx-auto grid min-h-[100dvh] max-w-4xl items-center gap-10 px-6 pb-32 pt-28 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
-          <div
-            className="mx-auto aspect-[3/4] w-full max-w-[300px] -rotate-3 md:max-w-none"
-            aria-hidden
-          >
-            <CoverFace />
-          </div>
-          <div className="text-center md:text-left">
-            <h1 className="text-[clamp(2.25rem,6vw,3.5rem)] font-extrabold">Your passport is waiting</h1>
-            <p className="mx-auto mt-4 max-w-[40ch] text-lg text-paper/85 md:mx-0">
-              Sign in and every stamp you collect around Baltimore lands on its own page, ready to flip through any time.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-              <Button size="lg" onClick={() => openAuth("signin")}>
-                Sign in
-              </Button>
-              <Link to="/globe" className={buttonClass("ghost", "lg", "underline decoration-2 underline-offset-4")}>
-                Start exploring
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Scene>
-    );
-  }
 
   if (passport.isError) {
     return (

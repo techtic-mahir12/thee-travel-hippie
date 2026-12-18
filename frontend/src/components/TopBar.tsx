@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link, useLocation as useRoute, useMatch, useNavigate } from "react-router-dom";
 
-import { useLocation, useMe, useNeighborhood } from "../hooks/data";
+import { useLocation, useNeighborhood, useStampCount } from "../hooks/data";
 import { useUI } from "../state/store";
 import { buttonClass } from "./Button";
 
@@ -34,15 +34,14 @@ function useCrumbs(): Crumb[] {
   return [];
 }
 
-/** Back button, breadcrumb and passport button with the stamp count. Hidden on the welcome screen. */
+/** Back button, breadcrumb and passport button with the stamp count (the count is this browser's passport). Hidden on the landing page.. */
 export function TopBar() {
   const { pathname } = useRoute();
   const navigate = useNavigate();
   const crumbs = useCrumbs();
-  const me = useMe();
+  const count = useStampCount();
   const pulse = useUI((s) => s.stampPulse);
   if (pathname === "/") return null;
-  const count = me.data?.stamp_count ?? 0;
 
   return (
     <header className="fixed inset-x-0 top-0 z-30 flex items-center gap-2 px-3 py-3 text-paper sm:px-5">

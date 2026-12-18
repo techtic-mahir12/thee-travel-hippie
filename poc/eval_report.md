@@ -4,6 +4,11 @@ Date: 2026-12-18. All automated scores are **SEED**: measured on our placeholder
 24 locations, 44 guide lines), not on the client's list. S1, S2 and S9 are human measures and are left blank on purpose:
 they are recorded from real sessions only, never simulated.
 
+**Update (Dec 18, later): accounts and the welcome screen were removed by product decision.** There is no login or sign-up; the
+passport is saved in the browser; the welcome page stays at `/` and the globe holds still (no spin or drag). S7 now checks reload persistence in one browser (the
+"second browser after sign-in" test no longer applies). Scores below were measured before this change; the browser suite
+was re-run after it (see the latest `make e2e`), `make perf` has not been re-run.
+
 Reproduce: `make seed-check`, `make test`, `make e2e`, `make perf`, then `make eval` (prints this table and writes
 `eval/results.json`). Raw evidence: `eval/artifacts/` (Playwright report, screenshots at 3 widths, `fps.json`) and
 `eval/.lighthouseci/` (12 Lighthouse runs).

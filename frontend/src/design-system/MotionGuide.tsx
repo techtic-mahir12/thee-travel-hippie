@@ -150,7 +150,7 @@ export function MotionSection() {
 
 const BLURB: Record<GuideState, { note: string; say: string }> = {
   idle: { note: "Gentle bob, blinks every few seconds. Her resting pose.", say: "I'm right here if you need a hand." },
-  greet: { note: "Waves a claw. Used on the welcome screen.", say: "Hi, I'm Mabel. Let's go see Baltimore." },
+  greet: { note: "Waves a claw. Used when Mabel greets you on the home globe.", say: "Hi, I'm Mabel. Let's go see Baltimore." },
   "point-left": { note: "Claw points left and she leans that way.", say: "Try the stamp over to the left." },
   "point-right": { note: "Claw points right and she leans that way.", say: "The next neighborhood is on the right." },
   celebrate: { note: "Hops with both claws up and confetti. After a stamp.", say: "You collected a stamp. Nice one!" },

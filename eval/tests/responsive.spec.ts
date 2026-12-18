@@ -23,12 +23,3 @@ for (const route of ROUTES) {
     });
   });
 }
-
-test("[S5] sign-up sheet fits the viewport", async ({ page }, info) => {
-  if (info.project.name === "reduced-motion") test.skip(true, "S5 runs on the three width projects");
-  await page.goto("/l/broadway-market");
-  await page.getByRole("button", { name: "Collect stamp" }).click();
-  await expect(page.getByRole("dialog", { name: /sign up/i })).toBeVisible();
-  await expectNoHorizontalOverflow(page);
-  await page.screenshot({ path: `artifacts/screens/${info.project.name}/06-signup-sheet.png` });
-});

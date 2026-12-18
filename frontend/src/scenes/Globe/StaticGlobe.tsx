@@ -21,14 +21,14 @@ interface Props {
   /** When given, each city is a real button placed on the globe (fallback mode). Otherwise purely decorative. */
   cities?: City[];
   onPick?: (city: City) => void;
-  /** Draw a pulsing marker on Baltimore without making it a control (Welcome). */
+  /** Draw a pulsing marker on Baltimore without making it a control (unused now that the globe is the home page). */
   marker?: boolean;
   className?: string;
 }
 
 /**
  * Illustrated globe in plain SVG: two-ink overprint land, a flat terminator shadow, paper grain and drifting
- * clouds. Used as the Welcome hero and as the no-WebGL fallback for the Globe screen.
+ * clouds. Used as the no-WebGL fallback for the home globe.
  */
 export function StaticGlobe({ lng0 = -70, lat0 = 22, zoom = 1, cities, onPick, marker, className = "" }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
