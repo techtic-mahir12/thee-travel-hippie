@@ -16,3 +16,4 @@ playwright-report/
 .lighthouseci/
 .DS_Store
 *.db
+pm2.json
