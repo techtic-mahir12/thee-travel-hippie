@@ -1,0 +1,244 @@
+[
+  {
+    "neighborhood": "inner-harbor", "slug": "national-aquarium", "name": "National Aquarium", "category": "Attraction",
+    "teaser": "Sharks, jellyfish and a rainforest under one roof.",
+    "description": "A waterfront favorite where the ocean comes indoors. Wander from glowing jellyfish rooms to a tropical rainforest, then step back out to the harbor breeze.",
+    "highlights": ["Shark exhibit you can watch from above and below", "A multi-story indoor rainforest", "Harbor views right outside the doors"],
+    "guide_tip": "Go early and start at the top, then wind your way down. It's the easiest way to beat the crowds and the quietest time to meet the jellyfish.",
+    "address": "501 E Pratt St, Baltimore, MD 21202", "hours_text": "Check hours before you go", "website_url": "https://aquarium.org",
+    "lat": 39.2853, "lng": -76.6084, "map_x": 570, "map_y": 495,
+    "hero_image": "/art/locations/national-aquarium.svg", "stamp_art": "stamp-national-aquarium", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "inner-harbor", "slug": "maryland-science-center", "name": "Maryland Science Center", "category": "Museum",
+    "teaser": "Hands-on science for curious grown-ups, too.",
+    "description": "Three floors of things to push, pull and puzzle over, with a planetarium and a dinosaur hall. It's playful enough for kids and surprising enough for solo travelers.",
+    "highlights": ["Dinosaur hall with full-size skeletons", "Planetarium shows", "Interactive exhibits you can touch"],
+    "guide_tip": "Traveling solo? Weekday afternoons are calmer, and the planetarium is a lovely place to sit down and recharge.",
+    "address": "601 Light St, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": "https://www.mdsci.org",
+    "lat": 39.2817, "lng": -76.6086, "map_x": 430, "map_y": 520,
+    "hero_image": "/art/locations/maryland-science-center.svg", "stamp_art": "stamp-maryland-science-center", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "inner-harbor", "slug": "historic-ships-in-baltimore", "name": "Historic Ships in Baltimore", "category": "History",
+    "teaser": "Climb aboard a sloop-of-war and a submarine.",
+    "description": "A small fleet of real ships moored along the harbor, from a nineteenth-century sloop-of-war to a Second World War submarine. You can step on deck and duck below.",
+    "highlights": ["USS Constellation sloop-of-war", "Submarine USS Torsk", "A lightship and a Coast Guard cutter"],
+    "guide_tip": "Mind your head below deck! The submarine is the tight squeeze, so wear comfy shoes and take your time.",
+    "address": "301 E Pratt St, Baltimore, MD 21202", "hours_text": "Check hours before you go", "website_url": "https://historicships.org",
+    "lat": 39.2857, "lng": -76.6081, "map_x": 505, "map_y": 478,
+    "hero_image": "/art/locations/historic-ships-in-baltimore.svg", "stamp_art": "stamp-historic-ships", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "inner-harbor", "slug": "harborplace-promenade", "name": "Harborplace promenade", "category": "Waterfront",
+    "teaser": "A breezy waterfront walk between the ships.",
+    "description": "A broad brick promenade along the harbor's edge, good for a slow stroll, a snack and some people-watching.",
+    "highlights": ["Water views in every direction", "Paddle boats on warm days", "Easy walk between the big attractions"],
+    "guide_tip": "Perfect for a breather between museums. Grab a seat by the water and plan your next stop.",
+    "address": "200 E Pratt St, Baltimore, MD 21202", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2863, "lng": -76.6110, "map_x": 480, "map_y": 548,
+    "hero_image": "/art/locations/harborplace-promenade.svg", "stamp_art": "stamp-harborplace", "is_must_see": false, "source": "placeholder"
+  },
+  {
+    "neighborhood": "fells-point", "slug": "broadway-square-waterfront", "name": "Broadway Square waterfront", "category": "Landmark",
+    "teaser": "Brick plaza at the end of the pier.",
+    "description": "The brick square where Broadway meets the harbor. Cobblestone streets spill out around it, with pubs, shops and a front-row seat for water taxis.",
+    "highlights": ["Cobblestone streets in every direction", "Water taxi dock", "Lively pubs and shops close by"],
+    "guide_tip": "Come at golden hour. The light on the brick and the water is the best photo of your trip.",
+    "address": "S Broadway & Thames St, Baltimore, MD 21231", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2820, "lng": -76.5932, "map_x": 700, "map_y": 545,
+    "hero_image": "/art/locations/broadway-square-waterfront.svg", "stamp_art": "stamp-broadway-square", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "fells-point", "slug": "broadway-market", "name": "Broadway Market", "category": "Market",
+    "teaser": "One of the city's oldest public markets.",
+    "description": "A neighborhood market hall with a long history and a hungry, friendly crowd. Browse the stalls, pick up something local and eat it outside on a bench.",
+    "highlights": ["Local food stalls under one roof", "A market tradition that goes back centuries", "Steps from the waterfront"],
+    "guide_tip": "Skip a big breakfast. Eat your way through the stalls, then walk it off along the harbor.",
+    "address": "1640 Aliceanna St, Baltimore, MD 21231", "hours_text": "Check hours before you go", "website_url": "https://www.baltimoremarkets.org",
+    "lat": 39.2825, "lng": -76.5936, "map_x": 765, "map_y": 520,
+    "hero_image": "/art/locations/broadway-market.svg", "stamp_art": "stamp-broadway-market", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "fells-point", "slug": "frederick-douglass-isaac-myers-maritime-park", "name": "Frederick Douglass–Isaac Myers Maritime Park and Museum of African American Maritime History", "category": "History",
+    "teaser": "Where Black shipyard workers built their own future.",
+    "description": "This waterfront park honors the Fells Point shipyards where Frederick Douglass worked as a young man and where Isaac Myers organized Black caulkers and shipbuilders to open a company of their own in the years after the Civil War. Walk the grounds, read the stories and imagine the busy yards that once lined this shoreline. Take your time here. The history is rich, and there is a lot to take in about courage, craft and community, and about how a few determined people changed a whole working harbor and the generations that followed it. Bring water, bring curiosity and leave room to simply sit and think.",
+    "highlights": ["Story of two Baltimore leaders", "Waterfront park setting", "A museum of African American maritime history"],
+    "guide_tip": "Read the plaques slowly. This is one of the stories that makes Baltimore, Baltimore.",
+    "address": "1417 Thames St, Baltimore, MD 21231", "hours_text": "Check hours before you go", "website_url": null,
+    "planted": "long_text",
+    "lat": 39.2807, "lng": -76.5945, "map_x": 780, "map_y": 590,
+    "hero_image": "/art/locations/frederick-douglass-isaac-myers-maritime-park.svg", "stamp_art": "stamp-maritime-park", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "fells-point", "slug": "pier-six-pavilion", "name": "Pier Six Pavilion", "category": "Waterfront",
+    "teaser": "Harborside stage and sunset seats.",
+    "description": "A pavilion at the edge of the water that hosts outdoor concerts in the warmer months. Even on a quiet day the harbor view is worth the stroll.",
+    "highlights": ["Open-air waterfront stage", "Sunset views over the harbor", "A short walk from Fells Point"],
+    "guide_tip": "Check what's playing before you go. A concert night here feels like the whole city came out to dance.",
+    "address": "731 Eastern Ave, Baltimore, MD 21202", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2849, "lng": -76.6048, "map_x": 722, "map_y": 488,
+    "hero_image": "/art/locations/pier-six-pavilion.svg", "stamp_art": "stamp-pier-six", "is_must_see": false, "source": "placeholder"
+  },
+  {
+    "neighborhood": "federal-hill", "slug": "federal-hill-park", "name": "Federal Hill Park lookout", "category": "Park",
+    "teaser": "The best skyline view in the city.",
+    "description": "A grassy hilltop with a wide view over the harbor and downtown skyline. Locals bring blankets, dogs and picnics, and so can you.",
+    "highlights": ["Harbor and skyline panorama", "Open lawn for a picnic", "Shaded benches for a rest"],
+    "guide_tip": "Pick up lunch at the market first, then carry it up the hill. It's the best seat in town.",
+    "address": "300 Warren Ave, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2790, "lng": -76.6122, "map_x": 290, "map_y": 560,
+    "hero_image": "/art/locations/federal-hill-park.svg", "stamp_art": "stamp-federal-hill-park", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "federal-hill", "slug": "cross-street-market", "name": "Cross Street Market", "category": "Market",
+    "teaser": "A market hall made for lunch.",
+    "description": "A bustling market hall with seafood, sandwiches and sweets, surrounded by bars and cafes. A classic stop for a hearty bite.",
+    "highlights": ["Fresh seafood and lunch counters", "Lively neighborhood crowd", "Right at the foot of the hill"],
+    "guide_tip": "Order something you can't pronounce. Markets are where a city introduces itself.",
+    "address": "1065 S Charles St, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2798, "lng": -76.6124, "map_x": 320, "map_y": 620,
+    "hero_image": "/art/locations/cross-street-market.svg", "stamp_art": "stamp-cross-street-market", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "federal-hill", "slug": "american-visionary-art-museum", "name": "American Visionary Art Museum", "category": "Museum",
+    "teaser": "Wildly inventive art by self-taught makers.",
+    "description": "A museum devoted to intuitive, self-taught artists, in a building covered in mosaics and sculptures. Expect color, humor and the unexpected.",
+    "highlights": ["Mosaic-covered buildings and sculpture garden", "Art by self-taught makers", "A giant whirligig outside"],
+    "guide_tip": "Look up before you go in! The outside is part of the exhibit, and half the fun.",
+    "address": "800 Key Hwy, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": "https://www.avam.org",
+    "lat": 39.2815, "lng": -76.6128, "map_x": 345, "map_y": 535,
+    "hero_image": "/art/locations/american-visionary-art-museum.svg", "stamp_art": "stamp-avam", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "federal-hill", "slug": "riverside-park", "name": "Riverside Park", "category": "Park",
+    "teaser": "A local-feeling green space with water views.",
+    "description": "A neighborhood park with open lawns, shaded paths and a view toward the water. A calm break from the busier harbor streets.",
+    "highlights": ["Quiet shaded paths", "Local neighborhood feel", "A short walk from the hill"],
+    "guide_tip": "A great spot to journal for ten minutes. Write down one thing that surprised you today.",
+    "address": "1700 Battery Ave, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2750, "lng": -76.6075, "map_x": 262, "map_y": 625,
+    "hero_image": "/art/locations/riverside-park.svg", "stamp_art": "stamp-riverside-park", "is_must_see": false, "source": "placeholder"
+  },
+  {
+    "neighborhood": "mount-vernon", "slug": "washington-monument", "name": "Washington Monument", "category": "Landmark",
+    "teaser": "The city's grand column on a leafy square.",
+    "description": "A tall marble column rising from the middle of a historic square, ringed by elegant townhouses and fountains. It's the heart of the neighborhood.",
+    "highlights": ["Landmark column in the center of the square", "Elegant historic townhouses around it", "Fountains and gardens nearby"],
+    "guide_tip": "Walk one full lap around the square before you take photos. Every side has a different view.",
+    "address": "699 N Charles St, Baltimore, MD 21201", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2976, "lng": -76.6160, "map_x": 430, "map_y": 330,
+    "hero_image": "/art/locations/washington-monument.svg", "stamp_art": "stamp-washington-monument", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "mount-vernon", "slug": "the-walters-art-museum", "name": "The Walters Art Museum", "category": "Museum",
+    "teaser": "Ancient treasures to illuminated manuscripts.",
+    "description": "A museum with art from across thousands of years, from ancient jewelry to medieval manuscripts and gleaming armor.",
+    "highlights": ["Wide-ranging art through the ages", "Medieval manuscripts and armor", "Easy to see in an afternoon"],
+    "guide_tip": "Pick three rooms and linger. You'll remember more than if you try to see it all.",
+    "address": "600 N Charles St, Baltimore, MD 21201", "hours_text": "Check hours before you go", "website_url": "https://thewalters.org",
+    "lat": 39.2967, "lng": -76.6168, "map_x": 365, "map_y": 370,
+    "hero_image": "/art/locations/the-walters-art-museum.svg", "stamp_art": "stamp-walters", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "mount-vernon", "slug": "george-peabody-library", "name": "George Peabody Library", "category": "Library",
+    "teaser": "A cathedral of books.",
+    "description": "A breathtaking reading hall with tiers of ornate iron balconies stacked beneath a skylight. Even if you only peek inside, it's unforgettable.",
+    "highlights": ["Five tiers of black-and-gold balconies", "A soaring skylit atrium", "A hushed, dreamy atmosphere"],
+    "guide_tip": "Stand in the middle and look straight up. Take a slow breath, then take the photo.",
+    "address": "17 E Mount Vernon Pl, Baltimore, MD 21202", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2972, "lng": -76.6150, "map_x": 490, "map_y": 375,
+    "hero_image": "/art/locations/george-peabody-library.svg", "stamp_art": "stamp-peabody", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "mount-vernon", "slug": "basilica-of-the-assumption", "name": "Basilica of the Assumption", "category": "Landmark",
+    "teaser": "A quiet, domed landmark steps away.",
+    "description": "An early neoclassical church with a graceful dome and a calm, light-filled interior. A peaceful pause between museums.",
+    "highlights": ["Graceful neoclassical dome", "Quiet, light-filled interior", "Short walk from the monument"],
+    "guide_tip": "Even a five-minute visit is calming. Sit, breathe and let the day catch up with you.",
+    "address": "409 Cathedral St, Baltimore, MD 21201", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2955, "lng": -76.6155, "map_x": 430, "map_y": 410,
+    "hero_image": "/art/locations/basilica-of-the-assumption.svg", "stamp_art": "stamp-basilica", "is_must_see": false, "source": "placeholder"
+  },
+  {
+    "neighborhood": "locust-point", "slug": "fort-mchenry-national-monument", "name": "Fort McHenry National Monument", "category": "History",
+    "teaser": "The star-shaped fort behind the anthem.",
+    "description": "A star-shaped fort that defended Baltimore in 1814 and inspired the national anthem. Walk the ramparts, see the cannons and look out over the water.",
+    "highlights": ["Star-shaped fort you can walk through", "Harbor views from the ramparts", "A short film about the 1814 battle"],
+    "guide_tip": "Bring a jacket, since the wind off the water has opinions. Walk the whole outer path for the best views.",
+    "address": "2400 E Fort Ave, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": "https://www.nps.gov/fomc",
+    "lat": 39.2634, "lng": -76.5802, "map_x": 520, "map_y": 725,
+    "hero_image": "/art/locations/fort-mchenry-national-monument.svg", "stamp_art": "stamp-fort-mchenry", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "locust-point", "slug": "domino-sugars-sign-view", "name": "Domino Sugars sign view", "category": "Landmark",
+    "teaser": "The glowing sign that says you're home.",
+    "description": "A giant illuminated sign over the working harbor that locals treat as a skyline icon. The best views are from the shoreline on Key Highway.",
+    "highlights": ["Iconic glowing sign over the harbor", "Great at dusk", "Classic photo spot"],
+    "guide_tip": "Time it for dusk, right when the sign flickers on. It's pure Baltimore magic.",
+    "address": "Viewed from Key Hwy, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": null,
+    "planted": "no_hero_image",
+    "lat": 39.2706, "lng": -76.6060, "map_x": 470, "map_y": 640,
+    "hero_image": null, "stamp_art": "stamp-domino-sign", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "locust-point", "slug": "baltimore-museum-of-industry", "name": "Baltimore Museum of Industry", "category": "Museum",
+    "teaser": "How the city made, built and canned things.",
+    "description": "A waterfront museum that tells the story of the people and factories that powered the city, with working machines and old-time workshops.",
+    "highlights": ["Working machines and workshops", "Stories of the people behind the products", "A waterfront setting"],
+    "guide_tip": "Chat with the guides. They love to share stories you won't find on the signs.",
+    "address": "1415 Key Hwy, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": "https://www.thebmi.org",
+    "lat": 39.2701, "lng": -76.5970, "map_x": 570, "map_y": 640,
+    "hero_image": "/art/locations/baltimore-museum-of-industry.svg", "stamp_art": "stamp-bmi", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "locust-point", "slug": "latrobe-park", "name": "Latrobe Park", "category": "Park",
+    "teaser": "A neighborhood green with a local feel.",
+    "description": "A small, friendly park where Locust Point residents walk dogs and play ball. A nice place to see everyday life on the peninsula.",
+    "highlights": ["Local neighborhood feel", "Open green for a rest", "Easy stop on the way to the fort"],
+    "guide_tip": "Say hello to a dog. Dog people are the fastest way to local recommendations.",
+    "address": "Fort Ave, Baltimore, MD 21230", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.2680, "lng": -76.5980, "map_x": 455, "map_y": 700,
+    "hero_image": "/art/locations/latrobe-park.svg", "stamp_art": "stamp-latrobe-park", "is_must_see": false, "source": "placeholder"
+  },
+  {
+    "neighborhood": "charles-village", "slug": "baltimore-museum-of-art", "name": "Baltimore Museum of Art", "category": "Museum",
+    "teaser": "Matisse, modern art and a sculpture garden.",
+    "description": "A grand museum with a famous collection of modern art and a leafy sculpture garden. Plan on an unhurried afternoon.",
+    "highlights": ["Renowned modern art collection", "Outdoor sculpture garden", "A calm place to wander"],
+    "guide_tip": "Save time for the sculpture garden. It's a perfect place to rest your feet.",
+    "address": "10 Art Museum Dr, Baltimore, MD 21218", "hours_text": "Check hours before you go", "website_url": "https://artbma.org",
+    "lat": 39.3256, "lng": -76.6190, "map_x": 450, "map_y": 130,
+    "hero_image": "/art/locations/baltimore-museum-of-art.svg", "stamp_art": "stamp-bma", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "charles-village", "slug": "johns-hopkins-homewood-campus", "name": "Johns Hopkins Homewood campus", "category": "Landmark",
+    "teaser": "A tree-lined campus made for wandering.",
+    "description": "A handsome university campus with brick buildings, wide lawns and a historic house museum. Walking here feels like stepping into a storybook.",
+    "highlights": ["Beautiful tree-lined quad", "Historic house on the grounds", "Easy, scenic walking paths"],
+    "guide_tip": "Take the long way around the quad. It's the nicest stroll in the neighborhood.",
+    "address": "3400 N Charles St, Baltimore, MD 21218", "hours_text": "Check hours before you go", "website_url": "https://www.jhu.edu",
+    "lat": 39.3299, "lng": -76.6205, "map_x": 510, "map_y": 200,
+    "hero_image": "/art/locations/johns-hopkins-homewood-campus.svg", "stamp_art": "stamp-homewood", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "charles-village", "slug": "painted-rowhouses-of-charles-village", "name": "Painted rowhouses of Charles Village", "category": "Landmark",
+    "teaser": "Victorian rowhouses in candy colors.",
+    "description": "Streets lined with Victorian rowhouses painted in bold, joyful colors, nicknamed the painted ladies. Every block is a different palette.",
+    "highlights": ["Colorful Victorian rowhouses", "Great for a photo walk", "Porches full of local character"],
+    "guide_tip": "Walk, don't ride. The best details are on the porches and doors, and you'll miss them in a car.",
+    "address": "St Paul St and nearby blocks, Charles Village, Baltimore, MD 21218", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.3220, "lng": -76.6150, "map_x": 400, "map_y": 200,
+    "hero_image": "/art/locations/painted-rowhouses-of-charles-village.svg", "stamp_art": "stamp-rowhouses", "is_must_see": true, "source": "placeholder"
+  },
+  {
+    "neighborhood": "charles-village", "slug": "wyman-park-dell", "name": "Wyman Park Dell", "category": "Park",
+    "teaser": "A sunken green valley for a quiet break.",
+    "description": "A broad green valley with walking paths and a small stage. A peaceful stop between the campus and the museum.",
+    "highlights": ["Quiet walking paths", "Open lawn and gentle slopes", "A pleasant shortcut between sights"],
+    "guide_tip": "Bring a book. This is a great spot to read for a while and let the day slow down.",
+    "address": "Wyman Park Dell, Baltimore, MD 21211", "hours_text": "Check hours before you go", "website_url": null,
+    "lat": 39.3260, "lng": -76.6290, "map_x": 555, "map_y": 150,
+    "hero_image": "/art/locations/wyman-park-dell.svg", "stamp_art": "stamp-wyman-park", "is_must_see": false, "source": "placeholder"
+  }
+]

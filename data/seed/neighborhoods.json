@@ -1,0 +1,62 @@
+[
+  {
+    "city": "baltimore",
+    "slug": "inner-harbor",
+    "name": "Inner Harbor",
+    "tagline": "Where the city meets the water.",
+    "color_token": "zone-harbor",
+    "order": 1,
+    "map_shape": "M385 455 C440 440 540 440 600 462 C635 490 625 535 580 555 C520 572 440 570 395 548 C365 525 360 480 385 455 Z",
+    "source": "placeholder"
+  },
+  {
+    "city": "baltimore",
+    "slug": "fells-point",
+    "name": "Fells Point",
+    "tagline": "Cobblestones, markets and a seafarer's soul.",
+    "color_token": "zone-fells",
+    "order": 2,
+    "map_shape": "M665 470 C725 450 800 465 840 505 C865 550 840 600 790 620 C735 635 680 615 655 575 C640 540 640 490 665 470 Z",
+    "source": "placeholder"
+  },
+  {
+    "city": "baltimore",
+    "slug": "federal-hill",
+    "name": "Federal Hill",
+    "tagline": "A hilltop view and a corner-market lunch.",
+    "color_token": "zone-federal",
+    "order": 3,
+    "map_shape": "M235 520 C285 495 345 505 370 545 C385 590 365 640 320 660 C270 672 225 640 215 595 C208 560 212 535 235 520 Z",
+    "source": "placeholder"
+  },
+  {
+    "city": "baltimore",
+    "slug": "mount-vernon",
+    "name": "Mount Vernon",
+    "tagline": "Monuments, marble stairs and quiet galleries.",
+    "color_token": "zone-vernon",
+    "order": 4,
+    "map_shape": "M330 285 C390 265 490 270 540 300 C575 340 555 395 500 420 C440 438 370 425 335 385 C310 350 305 305 330 285 Z",
+    "source": "placeholder"
+  },
+  {
+    "city": "baltimore",
+    "slug": "locust-point",
+    "name": "Locust Point",
+    "tagline": "Star-spangled history on a working peninsula.",
+    "color_token": "zone-locust",
+    "order": 5,
+    "map_shape": "M425 600 C480 585 560 590 600 615 C625 655 610 715 570 745 C525 770 465 760 440 720 C412 680 405 625 425 600 Z",
+    "source": "placeholder"
+  },
+  {
+    "city": "baltimore",
+    "slug": "charles-village",
+    "name": "Charles Village",
+    "tagline": "Painted ladies, campus lawns and a great museum.",
+    "color_token": "zone-charles",
+    "order": 6,
+    "map_shape": "M360 90 C430 60 540 70 590 110 C620 160 600 220 540 245 C470 265 390 250 355 205 C335 160 335 115 360 90 Z",
+    "source": "placeholder"
+  }
+]

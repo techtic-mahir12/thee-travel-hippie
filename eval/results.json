@@ -1,0 +1,82 @@
+{
+  "data_source": "SEED",
+  "rows": [
+    {
+      "id": "SEED",
+      "metric": "Seed content check",
+      "target": "all checks pass",
+      "status": "PASS",
+      "result": "28/28 checks passed (label: SEED)"
+    },
+    {
+      "id": "S1",
+      "metric": "Journey completion",
+      "target": "5 of 5 first-timers",
+      "status": "HUMAN",
+      "result": "record from moderated sessions"
+    },
+    {
+      "id": "S1*",
+      "metric": "Automated journey test (guard)",
+      "target": "passes on all projects",
+      "status": "FAIL",
+      "result": "5/12 passed"
+    },
+    {
+      "id": "S2",
+      "metric": "Time to first stamp",
+      "target": "median under 2 min",
+      "status": "HUMAN",
+      "result": "record from timed sessions"
+    },
+    {
+      "id": "S3",
+      "metric": "Animation smoothness",
+      "target": ">= 55 fps, 4x CPU",
+      "status": "NOT RUN",
+      "result": "run `make perf`"
+    },
+    {
+      "id": "S4",
+      "metric": "Load speed",
+      "target": "LCP < 2500 ms",
+      "status": "NOT RUN",
+      "result": "run `make perf`"
+    },
+    {
+      "id": "S5",
+      "metric": "Responsive layout",
+      "target": "8 screens at 375/768/1440, no overflow",
+      "status": "PASS",
+      "result": "30/30 passed"
+    },
+    {
+      "id": "S6",
+      "metric": "Data-driven locations",
+      "target": "new seed row shows on map + passport",
+      "status": "FAIL",
+      "result": "0/1 passed"
+    },
+    {
+      "id": "S7",
+      "metric": "Passport persists",
+      "target": "stamps survive sign-out + 2nd browser",
+      "status": "FAIL",
+      "result": "0/1 passed"
+    },
+    {
+      "id": "S8",
+      "metric": "Accessibility basics",
+      "target": "a11y >= 90, keyboard, reduced motion",
+      "status": "FAIL",
+      "result": "keyboard/reduced-motion: 1/2 passed; Lighthouse not run"
+    },
+    {
+      "id": "S9",
+      "metric": "Client brand fit",
+      "target": ">= 4/5 on both questions",
+      "status": "HUMAN",
+      "result": "record by hand at client demo"
+    }
+  ]
+}

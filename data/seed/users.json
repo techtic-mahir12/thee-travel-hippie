@@ -1,0 +1,15 @@
+[
+  {
+    "email": "demo@travel-poc.test",
+    "display_name": "Demo Explorer",
+    "password": "explore-demo-1",
+    "note": "Demo account only. Password is hashed by the seed loader. Never reuse.",
+    "stamps": [
+      {"location": "broadway-square-waterfront", "method": "button"},
+      {"location": "broadway-market", "method": "button"},
+      {"location": "frederick-douglass-isaac-myers-maritime-park", "method": "button"},
+      {"location": "national-aquarium", "method": "button"}
+    ],
+    "source": "placeholder"
+  }
+]

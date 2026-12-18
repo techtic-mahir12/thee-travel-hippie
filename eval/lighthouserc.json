@@ -1,0 +1,33 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "cd ../frontend && npm run build && npm run preview -- --port 4173 --strictPort",
+      "startServerReadyPattern": "Local",
+      "startServerReadyTimeout": 120000,
+      "url": [
+        "http://localhost:4173/",
+        "http://localhost:4173/globe",
+        "http://localhost:4173/city/baltimore",
+        "http://localhost:4173/passport"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "formFactor": "mobile",
+        "screenEmulation": { "mobile": true, "width": 375, "height": 812, "deviceScaleFactor": 2, "disabled": false },
+        "throttlingMethod": "simulate",
+        "throttling": { "rttMs": 150, "throughputKbps": 9000, "cpuSlowdownMultiplier": 4 },
+        "onlyCategories": ["performance", "accessibility"],
+        "chromeFlags": "--no-sandbox --headless=new"
+      }
+    },
+    "assert": {
+      "aggregationMethod": "median",
+      "assertions": {
+        "categories:accessibility": ["error", { "minScore": 0.9 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "interactive": ["warn", { "maxNumericValue": 4000 }]
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": "artifacts/lighthouse" }
+  }
+}

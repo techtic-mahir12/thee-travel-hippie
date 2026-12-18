@@ -1,0 +1,334 @@
+/*
+ * Mabel pose + loop animation. Poses are CSS transforms driven by [data-state] on the <svg>, so the same
+ * markup serves every state and a Rive file can replace the whole art layer without touching any logic.
+ * Transforms use view-box coordinates (SVG user units) for the pivots.
+ */
+.mabel {
+  --spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+  --pose: 460ms var(--spring);
+  overflow: visible;
+  display: block;
+  pointer-events: none;
+}
+.mabel * {
+  transform-box: view-box;
+}
+
+/* pose wrappers */
+.mabel .m-lean {
+  transform-origin: 100px 165px;
+  transition: transform var(--pose);
+}
+.mabel .arm-l {
+  transform-origin: 46px 122px;
+  transform: rotate(-38deg);
+  transition: transform var(--pose);
+}
+.mabel .arm-r {
+  transform-origin: 154px 122px;
+  transform: rotate(38deg);
+  transition: transform var(--pose);
+}
+.mabel .arm-l-wave {
+  transform-origin: 46px 122px;
+}
+.mabel .arm-r-wave {
+  transform-origin: 154px 122px;
+}
+.mabel .arm-seg {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform var(--pose);
+}
+.mabel .claw-ext {
+  transition: transform var(--pose);
+}
+.mabel[data-state="point-left"] .arm-l .arm-seg,
+.mabel[data-state="point-right"] .arm-r .arm-seg {
+  transform: scaleY(1.7);
+}
+.mabel[data-state="point-left"] .arm-l .claw-ext,
+.mabel[data-state="point-right"] .arm-r .claw-ext {
+  transform: translateY(-15px);
+}
+.mabel[data-state="tip"] .arm-r .arm-seg {
+  transform: scaleY(1.35);
+}
+.mabel[data-state="tip"] .arm-r .claw-ext {
+  transform: translateY(-8px);
+}
+.mabel .pupils {
+  transition: transform 300ms var(--spring);
+}
+.mabel .lid {
+  transform: scaleY(0);
+  transform-origin: 0 0;
+  transform-box: fill-box;
+  transition: transform 220ms ease-out;
+}
+.mabel .mouth-open,
+.mabel .confetti,
+.mabel .bulb,
+.mabel .zzz {
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.mabel .bulb {
+  transform: scale(0.4);
+  transform-origin: 152px 52px;
+  transition:
+    opacity 240ms ease-out,
+    transform 420ms var(--spring);
+}
+.mabel .mouth-smile {
+  transition: opacity 200ms ease-out;
+}
+
+/* states */
+.mabel[data-state="greet"] .arm-r {
+  transform: rotate(50deg);
+}
+.mabel[data-state="greet"] .pupils {
+  transform: translate(0, 1px);
+}
+.mabel[data-state="greet"] .mouth-open,
+.mabel[data-state="celebrate"] .mouth-open {
+  opacity: 1;
+}
+.mabel[data-state="greet"] .mouth-smile,
+.mabel[data-state="celebrate"] .mouth-smile {
+  opacity: 0;
+}
+
+.mabel[data-state="point-left"] .m-lean {
+  transform: rotate(-5deg);
+}
+.mabel[data-state="point-left"] .arm-l {
+  transform: rotate(-92deg);
+}
+.mabel[data-state="point-left"] .arm-r {
+  transform: rotate(72deg);
+}
+.mabel[data-state="point-left"] .pupils {
+  transform: translate(-3.5px, 0);
+}
+.mabel[data-state="point-right"] .m-lean {
+  transform: rotate(5deg);
+}
+.mabel[data-state="point-right"] .arm-r {
+  transform: rotate(92deg);
+}
+.mabel[data-state="point-right"] .arm-l {
+  transform: rotate(-72deg);
+}
+.mabel[data-state="point-right"] .pupils {
+  transform: translate(3.5px, 0);
+}
+
+.mabel[data-state="celebrate"] .arm-l {
+  transform: rotate(-16deg);
+}
+.mabel[data-state="celebrate"] .arm-r {
+  transform: rotate(16deg);
+}
+.mabel[data-state="celebrate"] .pupils {
+  transform: translate(0, -2px);
+}
+.mabel[data-state="celebrate"] .confetti {
+  opacity: 1;
+}
+
+.mabel[data-state="tip"] .m-lean {
+  transform: rotate(-3deg) scale(1.05);
+}
+.mabel[data-state="tip"] .arm-r {
+  transform: rotate(12deg);
+}
+.mabel[data-state="tip"] .arm-l {
+  transform: rotate(-118deg);
+}
+.mabel[data-state="tip"] .pupils {
+  transform: translate(3px, -3px);
+}
+.mabel[data-state="tip"] .bulb {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mabel[data-state="sleepy"] .arm-l {
+  transform: rotate(-72deg);
+}
+.mabel[data-state="sleepy"] .arm-r {
+  transform: rotate(72deg);
+}
+.mabel[data-state="sleepy"] .lid {
+  transform: scaleY(1);
+  animation: none !important;
+}
+.mabel[data-state="sleepy"] .pupils {
+  transform: translate(0, 2px);
+}
+.mabel[data-state="sleepy"] .zzz {
+  opacity: 1;
+}
+
+/* looping motion (all disabled under reduced motion below) */
+.mabel .m-bob {
+  animation: mabel-bob 3.4s ease-in-out infinite alternate;
+}
+.mabel[data-state="sleepy"] .m-bob {
+  transform-origin: 100px 165px;
+  animation: mabel-breathe 5s ease-in-out infinite alternate;
+}
+.mabel[data-state="celebrate"] .m-bob {
+  animation: none;
+}
+.mabel[data-state="celebrate"] .m-hop {
+  animation: mabel-hop 0.62s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+.mabel[data-state="greet"] .arm-r-wave {
+  animation: mabel-wave 0.5s ease-in-out infinite alternate;
+}
+.mabel[data-state="celebrate"] .arm-l-wave {
+  animation: mabel-cheer-l 0.31s ease-in-out infinite alternate;
+}
+.mabel[data-state="celebrate"] .arm-r-wave {
+  animation: mabel-cheer-r 0.31s ease-in-out infinite alternate;
+}
+.mabel .lid {
+  animation: mabel-blink 5.2s ease-in-out infinite;
+}
+.mabel[data-state="tip"] .bulb-glow {
+  animation: mabel-glow 1.2s ease-in-out infinite alternate;
+}
+.mabel[data-state="celebrate"] .confetti > * {
+  animation: mabel-burst 1.1s ease-out infinite;
+}
+.mabel .zzz text {
+  animation: mabel-z 3.2s ease-in-out infinite;
+}
+.mabel .zzz text:nth-child(2) {
+  animation-delay: 1.05s;
+}
+.mabel .zzz text:nth-child(3) {
+  animation-delay: 2.1s;
+}
+
+@keyframes mabel-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3.5px);
+  }
+}
+@keyframes mabel-breathe {
+  from {
+    transform: scale(1, 1);
+  }
+  to {
+    transform: scale(1.025, 1.04);
+  }
+}
+@keyframes mabel-hop {
+  0% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  18% {
+    transform: translateY(0) scale(1, 1);
+  }
+  55% {
+    transform: translateY(-24px) scale(0.97, 1.05);
+  }
+  100% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+}
+@keyframes mabel-wave {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+@keyframes mabel-cheer-l {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+@keyframes mabel-cheer-r {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes mabel-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(0);
+  }
+  94.5% {
+    transform: scaleY(1);
+  }
+}
+@keyframes mabel-glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+@keyframes mabel-burst {
+  0% {
+    transform: translate(0, 18px) scale(0.2) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+@keyframes mabel-z {
+  0% {
+    transform: translate(0, 6px) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(16px, -26px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.mabel .confetti > * {
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mabel,
+  .mabel *,
+  .mabel *::before {
+    animation: none !important;
+  }
+  .mabel {
+    --pose: 120ms linear;
+  }
+  .mabel .pupils,
+  .mabel .bulb {
+    transition-duration: 120ms;
+    transition-timing-function: linear;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "poc-eval-harness",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "M0 test harness: Playwright journey/responsive/a11y tests, fps trace, Lighthouse CI.",
+  "scripts": {
+    "e2e": "playwright test",
+    "fps": "node fps_trace.mjs",
+    "lhci": "lhci autorun --config=lighthouserc.json"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.49.0"
+  }
+}

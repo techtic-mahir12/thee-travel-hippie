@@ -1,0 +1,13 @@
+[
+  {
+    "neighborhood": "federal-hill", "slug": "late-addition-test-spot", "name": "Late addition test spot", "category": "Landmark",
+    "teaser": "A spot added after the first load to prove data-driven maps.",
+    "description": "Test-only record. Loaded by the S6 test after the app is already running; it must appear as a pin and a passport slot without any code change.",
+    "highlights": ["Appears on the map", "Appears in the passport", "No code change needed"],
+    "guide_tip": "A brand new spot! The map found it on its own.",
+    "address": "Test address, Baltimore, MD", "hours_text": "Check hours before you go", "website_url": null,
+    "planted": "late_added",
+    "lat": 39.2780, "lng": -76.6100, "map_x": 245, "map_y": 575,
+    "hero_image": null, "stamp_art": "stamp-late-addition", "is_must_see": true, "source": "placeholder"
+  }
+]
