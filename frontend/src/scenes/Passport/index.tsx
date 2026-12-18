@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -329,35 +329,43 @@ function Cover({
   total: number;
 }) {
   const [gone, setGone] = useState(false);
+  // The turn angle is a motion value so each face can switch on the angle itself. We cannot rely on
+  // `backface-visibility`: this element also fades out (opacity < 1 flattens the 3D scene, which disables it),
+  // and the cover's mirrored front used to show through mid-turn.
+  const turn = useMotionValue(0);
+  const frontOpacity = useTransform(turn, (v) => (v > -90 ? 1 : 0));
+  const insideOpacity = useTransform(turn, (v) => (v > -90 ? 0 : 1));
+  useEffect(() => {
+    if (reduced) return;
+    const controls = animate(turn, opened ? -172 : 0, { duration: 0.9, ease: ease.emphasized });
+    return () => controls.stop();
+  }, [opened, reduced, turn]);
   if (gone) return null;
   return (
     <motion.div
       aria-hidden
       className="pointer-events-none absolute right-0 top-0 z-20 h-[min(100%,34rem)] w-full md:h-full md:w-1/2"
-      style={{ transformOrigin: "left center", transformStyle: "preserve-3d" }}
-      initial={{ opacity: 1, rotateY: 0 }}
-      animate={reduced ? { opacity: opened ? 0 : 1 } : { rotateY: opened ? -172 : 0, opacity: opened ? 0 : 1 }}
-      transition={
-        reduced
-          ? { duration: 0.2 }
-          : { duration: 0.9, ease: ease.emphasized, opacity: { delay: 0.6, duration: 0.3 } }
-      }
+      style={{ transformOrigin: "left center", transformStyle: "preserve-3d", rotateY: turn }}
+      initial={{ opacity: 1 }}
+      animate={{ opacity: opened ? 0 : 1 }}
+      transition={reduced ? { duration: 0.2 } : { opacity: { delay: 0.6, duration: 0.3 } }}
       onAnimationComplete={() => opened && setGone(true)}
     >
-      <div className="absolute inset-0" style={{ backfaceVisibility: "hidden" }}>
+      <motion.div className="absolute inset-0" style={{ backfaceVisibility: "hidden", opacity: frontOpacity }}>
         <CoverFace name={name} count={count} total={total} />
-      </div>
-      <div
+      </motion.div>
+      <motion.div
         className="absolute inset-0 rounded-l-[22px] border-r border-ink/20"
         style={{
           backfaceVisibility: "hidden",
           transform: "rotateY(180deg)",
+          opacity: insideOpacity,
           ...paperStyle,
           backgroundColor: "var(--color-paper-deep)",
         }}
       >
         <Emblem className="absolute bottom-8 right-8 w-24 opacity-30" />
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

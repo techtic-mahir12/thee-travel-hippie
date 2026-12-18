@@ -95,11 +95,24 @@ trail (World / Baltimore / Fells Point; four levels collapse to "… / Fells Poi
 adapters named in the spec now exist and are used by the code: `CheckInAdapter` (API + app), `AuthAdapter` (API + app),
 `MapAdapter` (app); (5) `tenant_id` added to `stamps`. Each fix has a test (58 browser tests, 29 API tests pass).
 
+**Verified live afterwards (real motion, not code or still frames):**
+- Idle auto-rotate: the Baltimore pin moved 147 px in 9 s with no input.
+- 60 s sleepy timer, real time: idle at 56 s, sleepy at 64 s, woke on the first mouse move.
+- Dusk tint, sampled every 5 s over its 70 s loop: a warm pass peaks near 20 % opacity (about 23 s), a dusk pass near
+  34 % (about 55 s), then it clears. Screenshot at the peak: pink and violet wash, every label still readable.
+- Stamp press: stamp art lands in a lilac dent, rubber-stamp texture with a misregistered ghost, then the toast, then
+  Mabel's first-stamp cheer followed by "Next up: ...". (Software rendering shows only a few frames of the drop itself.)
+- Neighborhood pin entrance (arriving by tapping a zone): each pin drops about 46 px while fading in, staggered about
+  100 ms apart. Deep links skip entrance animations on purpose, so a first page load shows the pins already placed.
+- Passport cover face-on: shows the traveler's name. **Found and fixed:** mid-turn the cover showed its front mirrored
+  (backwards text) because fading an element that is also 3D flattens the scene and disables `backface-visibility`.
+  Each face now switches on the turn angle itself. Also fixed: a white flash before the first paint (the page
+  background is now set in the HTML).
+
 **Still open from the audit:** the guide is a hand-built SVG, not Rive or Lottie (needs the motion designer's file; the
-`GuideArt` adapter is the drop-in point); idle auto-rotate, the dusk-tint peak, press-and-ink and neighborhood pin entrance
-were only seen as code or still frames, not as live motion; the passport cover's traveler name was not seen face-on;
-the real sleepy timer was checked with a faked clock only. Existing databases need the new `stamps.tenant_id` column:
-local SQLite or Postgres via `make db-reset` (local only); the remote database must be recreated by hand.
+`GuideArt` adapter is the drop-in point); smoothness of all of the above on a real phone (software rendering only here).
+Existing databases need the new `stamps.tenant_id` column: local databases via `make db-reset` (local only); the remote
+database needs `ALTER TABLE stamps ADD COLUMN tenant_id integer NOT NULL DEFAULT 1;` run by hand.
 
 ## What changes when real data arrives
 - **Client place list and tips** replace the seed JSON; no code change (S6 proves new rows appear). Re-run `make seed-check`
